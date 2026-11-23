@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+._*
+backups/
+.refactor*/
+*.tar.gz
+results/reproduced*/
+results/retrained*/
+results/*-*.log
+models/reproduced*.joblib
+models/reproduced*.json
+cache/*.db-journal
+
+# Downloaded release artifacts
+models/*.joblib
+cache/*.db
+dataset/base/
+dataset/addon/
+results/*_predictions.csv
+SHA256SUMS
+
+# Machine-specific scheduler settings
+configs/*.local.json

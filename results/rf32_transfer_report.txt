@@ -1,0 +1,24 @@
+transfer: 87 circuits, 261 circuit/backend instances
+RF seed=22; 105 weights
+Regret 包含失败惩罚，不代表原始物理指标的百分比。
+
+single_objective
+basic      regret=0.629080 failure=2.30%
+sabre      regret=0.130556 failure=0.00%
+tket       regret=0.307611 failure=1.79%
+ai         regret=0.332624 failure=0.64%
+rf         regret=0.083410 failure=0.16%
+
+equal_weight
+basic      regret=0.548696 failure=2.30%
+sabre      regret=0.050171 failure=0.00%
+tket       regret=0.227227 failure=1.79%
+ai         regret=0.252239 failure=0.64%
+rf         regret=0.036542 failure=0.00%
+
+mixed_weights
+basic      regret=0.615336 failure=2.30%
+sabre      regret=0.079252 failure=0.00%
+tket       regret=0.243775 failure=1.79%
+ai         regret=0.228902 failure=0.64%
+rf         regret=0.057169 failure=0.05%

@@ -1,0 +1,315 @@
+{
+  "root": "..",
+  "paths": {
+    "entry": "work/run.py",
+    "core": "work/core.py",
+    "database": "cache/data.db",
+    "circuits": "configs/circuits.json",
+    "model": "models/sequence22.joblib",
+    "audit": "results/cache.json",
+    "check": "results/check.json",
+    "timing": "results/time.json",
+    "queries": "results/queries.json",
+    "environment": "configs/environment.json",
+    "requirements": "configs/requirements.txt",
+    "qasm_info": "configs/qasm.json",
+    "exclusions": "configs/excluded.csv",
+    "logs": "results/logs",
+    "datasets": {
+      "base": "dataset/base",
+      "addon": "dataset/addon",
+      "qasm": "dataset/qasm"
+    },
+    "snapshots": {
+      "washington": "configs/backends/washington.json",
+      "sherbrooke": "configs/backends/sherbrooke.json",
+      "torino": "configs/backends/torino.json",
+      "brisbane": "configs/backends/brisbane.json",
+      "kyoto": "configs/backends/kyoto.json",
+      "osaka": "configs/backends/osaka.json",
+      "quebec": "configs/backends/quebec.json",
+      "cusco": "configs/backends/cusco.json"
+    },
+    "mapper_requirements": "configs/mapper.txt",
+    "feature_report": "results/features.json",
+    "sequence_features": "results/sequence_features.json",
+    "gate_model": "models/align.joblib"
+  },
+  "scripts": {
+    "cache": "work/cache.py",
+    "data": "work/data.py"
+  },
+  "mappers": [
+    "basic",
+    "sabre",
+    "tket",
+    "ai"
+  ],
+  "metrics": [
+    "native_2q_count",
+    "depth",
+    "neg_log_error_proxy",
+    "pipeline_s"
+  ],
+  "backends": {
+    "washington": {
+      "class": "FakeWashingtonV2",
+      "native": "cx"
+    },
+    "sherbrooke": {
+      "class": "FakeSherbrooke",
+      "native": "ecr"
+    },
+    "torino": {
+      "class": "FakeTorino",
+      "native": "cz"
+    },
+    "brisbane": {
+      "class": "FakeBrisbane",
+      "native": "ecr"
+    },
+    "kyoto": {
+      "class": "FakeKyoto",
+      "native": "ecr"
+    },
+    "osaka": {
+      "class": "FakeOsaka",
+      "native": "ecr"
+    },
+    "quebec": {
+      "class": "FakeQuebec",
+      "native": "ecr"
+    },
+    "cusco": {
+      "class": "FakeCusco",
+      "native": "ecr"
+    }
+  },
+  "groups": {
+    "train": [
+      "washington",
+      "sherbrooke",
+      "torino"
+    ],
+    "transfer": [
+      "brisbane",
+      "osaka",
+      "quebec"
+    ]
+  },
+  "cache": {
+    "training_repeats": 1,
+    "evaluation_repeats": 3,
+    "mapper_timeout_s": 180,
+    "parse_timeout_s": 120,
+    "seed": 100,
+    "parse_seed": 42,
+    "min_qubits": 2,
+    "max_qubits": 127,
+    "basis": [
+      "cx",
+      "rz",
+      "sx",
+      "x"
+    ],
+    "sabre": {
+      "max_iterations": 3,
+      "swap_trials": 4,
+      "layout_trials": 4
+    },
+    "ai": {
+      "optimization_level": 2,
+      "layout_mode": "optimize",
+      "local_mode": true
+    },
+    "error_floor": 1e-15,
+    "failure_cost": 2.0,
+    "normalization_floor": 1e-12,
+    "shards": 256,
+    "expected_feature_count": 32
+  },
+  "data": {
+    "base": {
+      "count": 10000,
+      "seed": 20261012,
+      "patterns": [
+        "line",
+        "ring",
+        "local",
+        "community",
+        "global"
+      ],
+      "qubit_ranges": [
+        [
+          3,
+          10
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          28,
+          127
+        ]
+      ],
+      "rounds": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "train_fraction": 0.8,
+      "val_fraction": 0.1
+    },
+    "addon": {
+      "count": 10000,
+      "seed": 20261019,
+      "patterns": [
+        "line",
+        "ring",
+        "star",
+        "local",
+        "community",
+        "global"
+      ],
+      "ratios": [
+        0,
+        0.01,
+        0.05,
+        0.15,
+        0.35,
+        0.6,
+        0.85,
+        0.98,
+        1.0
+      ],
+      "budgets": [
+        32,
+        128,
+        512,
+        2048,
+        8192,
+        32768
+      ],
+      "qubit_ranges": {
+        "small": [
+          3,
+          10
+        ],
+        "medium": [
+          11,
+          27
+        ],
+        "large": [
+          28,
+          127
+        ]
+      },
+      "repeat": [
+        0,
+        0.5,
+        0.9
+      ],
+      "hotspot": [
+        0,
+        0.5,
+        0.95
+      ],
+      "validation_prefix": 9998
+    },
+    "verify_qiskit": true
+  },
+  "train": {
+    "seed": 22,
+    "n_estimators": 200,
+    "max_depth": 16,
+    "min_samples_leaf": 4,
+    "max_features": 1.0,
+    "n_jobs": 16,
+    "domain_weights": {
+      "base": 0.5,
+      "addon": 0.5
+    },
+    "validation_seed": 907,
+    "validation_random": 32
+  },
+  "test": {
+    "seed": 20261015,
+    "random_weights": 100,
+    "n_jobs": 2,
+    "write_predictions": true
+  },
+  "timing": {
+    "seed": 20261017,
+    "instances": 500,
+    "warmup": 50,
+    "repeats": 3,
+    "n_jobs": 1
+  },
+  "select": {
+    "weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ]
+  },
+  "resources": {
+    "threads": 1,
+    "rayon_threads": 2,
+    "slurm": {
+      "partition": "",
+      "concurrent": 32,
+      "cpus": 2,
+      "memory": "8G",
+      "time": "12:00:00",
+      "prepare_time": "01:00:00",
+      "audit_time": "00:30:00"
+    }
+  },
+  "features": {
+    "version": 1,
+    "jobs": 16,
+    "quantile": 0.9,
+    "duration_scale": 1000000.0,
+    "error_floor": 1e-15,
+    "direction": "mean available native directional calibration per undirected edge",
+    "path": "shortest hops; sorted-neighbor BFS; lower physical endpoint first",
+    "placement": "same as original 24 features: weighted logical degree -> physical degree, ties by index",
+    "names": [
+      "path_error_mean",
+      "path_error_std",
+      "path_error_q90",
+      "path_duration_us"
+    ]
+  },
+  "evaluation_note": "Post-hoc subset: Cusco and Kyoto excluded after inspecting five-backend results.",
+  "sequence": {
+    "windows": 4,
+    "jobs": 16,
+    "names": [
+      "adjacent_shared_ratio",
+      "adjacent_repeat_ratio",
+      "window_edge_change",
+      "window_distance_std"
+    ],
+    "definition": "Ordered two-qubit gates after existing parser; undirected pairs; up to 4 equal-count contiguous windows; mean adjacent Jaccard distance; population std of window mean hop distances. Zero if insufficient gates/windows.",
+    "placement": "Logical weighted degree -> physical degree, ties by index, same as the original 24 features."
+  },
+  "gate": {
+    "seed": 20261122,
+    "jobs": 8,
+    "folds": 3,
+    "training_weights": 16,
+    "iterations": 100,
+    "leaves": 15,
+    "min_leaf": 100,
+    "budget": 0.25
+  },
+  "feature_cache_version": {
+    "path_code_sha256": "08d678cd0df6e2f8901ef76bbf77c429bc42ca4d1c429f328682f29fc24b98cf",
+    "sequence_code_sha256": "e4ca64cbcf8694c24ea207f73ad1bd627adf174282dfb845b226a67a9424bb34",
+    "note": "Historical signature identities retained because feature formulas are unchanged. Bump these identities when changing feature definitions."
+  }
+}

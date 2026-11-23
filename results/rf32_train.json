@@ -1,0 +1,13 @@
+{
+  "note": "Original RF32 seed22 validation record; extracted without recomputation. Historical comparisons are archived.",
+  "run": {
+    "features": 32,
+    "seed": 22,
+    "val_regret": 0.023730857979916038,
+    "validation_by_domain": {
+      "base": 0.0195578161490964,
+      "addon": 0.027903899810735676
+    },
+    "elapsed_s": 8.793972045183182
+  }
+}

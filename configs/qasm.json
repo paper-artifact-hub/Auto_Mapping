@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/pnnl/QASMBench",
+  "commit": "357b942396d5c2b7cbc1c229c585a6ef5ccaebac",
+  "circuits": 87,
+  "scope": "Only the 87 originally eligible circuits are packaged. The exclusion list records the original selection. No resampling or new benchmark filtering was performed."
+}

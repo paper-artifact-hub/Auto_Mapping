@@ -1,0 +1,17 @@
+{
+  "instances": 60696,
+  "missing": 0,
+  "protocol": {
+    "windows": 4,
+    "jobs": 16,
+    "names": [
+      "adjacent_shared_ratio",
+      "adjacent_repeat_ratio",
+      "window_edge_change",
+      "window_distance_std"
+    ],
+    "definition": "Ordered two-qubit gates after existing parser; undirected pairs; up to 4 equal-count contiguous windows; mean adjacent Jaccard distance; population std of window mean hop distances. Zero if insufficient gates/windows.",
+    "placement": "Logical weighted degree -> physical degree, ties by index, same as the original 24 features."
+  },
+  "elapsed_s": 105.97766630258411
+}

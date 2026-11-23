@@ -1,0 +1,97 @@
+Original per-instance normalization and failure penalties, frozen RF32, fixed predicted top2, fixed budget. Aligned gate trained only on circuit-grouped OOF training predictions. Same gate capacity/target transform as previous gate. Evaluation uses the ORIGINAL regret. No test-driven threshold selection. true_best is hindsight and not deployable. Extra compilation time is NOT charged; original costs still include selected-mapper pipeline time. All-four-mapper normalization remains an offline limitation. Validation uses all base/addon validation circuits, equal domain weighting. Test results are exploratory after repeated development.
+
+val / single / budget=25%
+rf32           regret=0.031451 closure=57.55% trigger=0.00% capture=0.00%
+rule25         regret=0.028515 closure=61.52% trigger=25.00% capture=14.07%
+aligned25      regret=0.018276 closure=75.33% trigger=25.00% capture=63.13%
+random25       regret=0.026217 closure=64.62% trigger=25.00% capture=25.08%
+true_best25    regret=0.010581 closure=85.72% trigger=25.00% capture=100.00%
+always_two     regret=0.010513 closure=85.81% trigger=100.00% capture=100.33%
+
+val / equal / budget=25%
+rf32           regret=0.014872 closure=37.02% trigger=0.00% capture=0.00%
+rule25         regret=0.007441 closure=68.49% trigger=25.00% capture=56.51%
+aligned25      regret=0.006004 closure=74.58% trigger=25.00% capture=67.44%
+random25       regret=0.011585 closure=50.94% trigger=25.00% capture=25.00%
+true_best25    regret=0.001722 closure=92.71% trigger=25.00% capture=100.00%
+always_two     regret=0.001722 closure=92.71% trigger=100.00% capture=100.00%
+
+val / mixed / budget=25%
+rf32           regret=0.023043 closure=46.92% trigger=0.00% capture=0.00%
+rule25         regret=0.017350 closure=60.04% trigger=25.00% capture=33.34%
+aligned25      regret=0.012738 closure=70.66% trigger=25.00% capture=60.35%
+random25       regret=0.018747 closure=56.82% trigger=25.00% capture=25.15%
+true_best25    regret=0.005967 closure=86.26% trigger=25.00% capture=100.00%
+always_two     regret=0.005859 closure=86.50% trigger=100.00% capture=100.63%
+
+synthetic / single / budget=25%
+rf32           regret=0.032295 closure=55.84% trigger=0.00% capture=0.00%
+rule25         regret=0.029127 closure=60.17% trigger=24.99% capture=14.81%
+aligned25      regret=0.019160 closure=73.80% trigger=24.99% capture=61.39%
+random25       regret=0.026919 closure=63.19% trigger=24.99% capture=25.13%
+true_best25    regret=0.010899 closure=85.10% trigger=24.99% capture=100.00%
+always_two     regret=0.010784 closure=85.25% trigger=100.00% capture=100.54%
+
+synthetic / equal / budget=25%
+rf32           regret=0.013578 closure=37.08% trigger=0.00% capture=0.00%
+rule25         regret=0.006075 closure=71.85% trigger=24.99% capture=63.72%
+aligned25      regret=0.005500 closure=74.51% trigger=24.99% capture=68.60%
+random25       regret=0.010635 closure=50.72% trigger=24.99% capture=24.99%
+true_best25    regret=0.001802 closure=91.65% trigger=24.99% capture=100.00%
+always_two     regret=0.001802 closure=91.65% trigger=100.00% capture=100.00%
+
+synthetic / mixed / budget=25%
+rf32           regret=0.021269 closure=40.52% trigger=0.00% capture=0.00%
+rule25         regret=0.014750 closure=58.75% trigger=24.99% capture=40.71%
+aligned25      regret=0.011258 closure=68.52% trigger=24.99% capture=62.52%
+random25       regret=0.017245 closure=51.78% trigger=24.99% capture=25.13%
+true_best25    regret=0.005257 closure=85.30% trigger=24.99% capture=100.00%
+always_two     regret=0.005167 closure=85.55% trigger=100.00% capture=100.56%
+
+qasm / single / budget=25%
+rf32           regret=0.064282 closure=45.94% trigger=0.00% capture=0.00%
+rule25         regret=0.055077 closure=53.68% trigger=24.90% capture=24.64%
+aligned25      regret=0.046156 closure=61.18% trigger=24.90% capture=48.52%
+random25       regret=0.054837 closure=53.88% trigger=24.90% capture=25.28%
+true_best25    regret=0.026924 closure=77.36% trigger=24.90% capture=100.00%
+always_two     regret=0.026356 closure=77.84% trigger=100.00% capture=101.52%
+
+qasm / equal / budget=25%
+rf32           regret=0.031333 closure=21.54% trigger=0.00% capture=0.00%
+rule25         regret=0.021631 closure=45.83% trigger=24.90% capture=43.73%
+aligned25      regret=0.019182 closure=51.96% trigger=24.90% capture=54.77%
+random25       regret=0.025808 closure=35.37% trigger=24.90% capture=24.90%
+true_best25    regret=0.009149 closure=77.09% trigger=24.90% capture=100.00%
+always_two     regret=0.009149 closure=77.09% trigger=100.00% capture=100.00%
+
+qasm / mixed / budget=25%
+rf32           regret=0.051826 closure=25.37% trigger=0.00% capture=0.00%
+rule25         regret=0.041846 closure=39.74% trigger=24.90% capture=33.27%
+aligned25      regret=0.039173 closure=43.59% trigger=24.90% capture=42.18%
+random25       regret=0.044008 closure=36.63% trigger=24.90% capture=26.06%
+true_best25    regret=0.021830 closure=68.57% trigger=24.90% capture=100.00%
+always_two     regret=0.020436 closure=70.57% trigger=100.00% capture=104.65%
+
+transfer / single / budget=25%
+rf32           regret=0.083410 closure=36.11% trigger=0.00% capture=0.00%
+rule25         regret=0.065669 closure=49.70% trigger=24.90% capture=36.84%
+aligned25      regret=0.064512 closure=50.59% trigger=24.90% capture=39.24%
+random25       regret=0.070929 closure=45.67% trigger=24.90% capture=25.91%
+true_best25    regret=0.035246 closure=73.00% trigger=24.90% capture=100.00%
+always_two     regret=0.033292 closure=74.50% trigger=100.00% capture=104.06%
+
+transfer / equal / budget=25%
+rf32           regret=0.036542 closure=27.17% trigger=0.00% capture=0.00%
+rule25         regret=0.023758 closure=52.65% trigger=24.90% capture=39.38%
+aligned25      regret=0.022269 closure=55.61% trigger=24.90% capture=43.97%
+random25       regret=0.028404 closure=43.39% trigger=24.90% capture=25.07%
+true_best25    regret=0.004082 closure=91.86% trigger=24.90% capture=100.00%
+always_two     regret=0.003867 closure=92.29% trigger=100.00% capture=100.66%
+
+transfer / mixed / budget=25%
+rf32           regret=0.057169 closure=27.86% trigger=0.00% capture=0.00%
+rule25         regret=0.043070 closure=45.65% trigger=24.90% capture=40.40%
+aligned25      regret=0.042402 closure=46.50% trigger=24.90% capture=42.31%
+random25       regret=0.047934 closure=39.52% trigger=24.90% capture=26.46%
+true_best25    regret=0.022265 closure=71.91% trigger=24.90% capture=100.00%
+always_two     regret=0.020086 closure=74.66% trigger=100.00% capture=106.24%

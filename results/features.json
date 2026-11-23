@@ -1,0 +1,29 @@
+{
+  "instances": 60696,
+  "complete": 60696,
+  "missing": 0,
+  "added_features": 4,
+  "feature_names": [
+    "path_error_mean",
+    "path_error_std",
+    "path_error_q90",
+    "path_duration_us"
+  ],
+  "protocol": {
+    "version": 1,
+    "jobs": 16,
+    "quantile": 0.9,
+    "duration_scale": 1000000.0,
+    "error_floor": 1e-15,
+    "direction": "mean available native directional calibration per undirected edge",
+    "path": "shortest hops; sorted-neighbor BFS; lower physical endpoint first",
+    "placement": "same as original 24 features: weighted logical degree -> physical degree, ties by index",
+    "names": [
+      "path_error_mean",
+      "path_error_std",
+      "path_error_q90",
+      "path_duration_us"
+    ]
+  },
+  "elapsed_s": 97.5589623140404
+}

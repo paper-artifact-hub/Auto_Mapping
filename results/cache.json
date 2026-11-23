@@ -1,0 +1,12 @@
+{
+  "instances": 60696,
+  "incomplete_instances": 0,
+  "planned_mapper_runs": 343704,
+  "recorded_mapper_runs": 343704,
+  "statuses": {
+    "ok": 342930,
+    "timeout": 390,
+    "error": 384
+  },
+  "incomplete": []
+}

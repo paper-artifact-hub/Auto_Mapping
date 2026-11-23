@@ -1,0 +1,8 @@
+{
+  "rf32_seed": 22,
+  "selection": "Selected by lowest historical validation regret; other model comparisons archived.",
+  "sha256": {
+    "models/sequence22.joblib": "e0eef00edc306ad36b2294be11037f1a6605bcf90b5be63ed5a1e6b15133c85c",
+    "models/align.joblib": "d7da6209c87f2c3b18f3656a007a4a369e073867a411ebd63af60f641e283f7f"
+  }
+}

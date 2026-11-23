@@ -1,0 +1,21 @@
+{
+  "circuits": 20087,
+  "datasets": {
+    "base": 10000,
+    "qasm": 87,
+    "addon": 10000
+  },
+  "instances": 60696,
+  "groups": {
+    "train": 48081,
+    "val": 6045,
+    "synthetic": 5874,
+    "qasm": 261,
+    "transfer": 261
+  },
+  "sqlite_integrity": "ok",
+  "all_circuit_hashes_verified": true,
+  "all_cache_records_verified": true,
+  "rf_seed": 22,
+  "model_sha256": "e0eef00edc306ad36b2294be11037f1a6605bcf90b5be63ed5a1e6b15133c85c"
+}

@@ -1,0 +1,18 @@
+{
+  "python": "3.11.16",
+  "packages": {
+    "qiskit": "2.4.2",
+    "qiskit-ibm-runtime": "0.43.1",
+    "qiskit-ibm-transpiler": "0.14.4",
+    "qiskit-ibm-ai-local-transpiler": "0.5.5",
+    "pytket": "2.18.1",
+    "pytket-qiskit": "0.78.0",
+    "networkx": "3.6.1",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cpu",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.7.0"
+  }
+}
