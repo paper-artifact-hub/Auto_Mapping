@@ -1,0 +1,2885 @@
+{
+  "masks": [
+    [
+      true,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      true,
+      false,
+      false
+    ],
+    [
+      true,
+      true,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      true,
+      false
+    ],
+    [
+      true,
+      false,
+      true,
+      false
+    ],
+    [
+      false,
+      true,
+      true,
+      false
+    ],
+    [
+      true,
+      true,
+      true,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      true
+    ],
+    [
+      true,
+      false,
+      false,
+      true
+    ],
+    [
+      false,
+      true,
+      false,
+      true
+    ],
+    [
+      true,
+      true,
+      false,
+      true
+    ],
+    [
+      false,
+      false,
+      true,
+      true
+    ],
+    [
+      true,
+      false,
+      true,
+      true
+    ],
+    [
+      false,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true
+    ]
+  ],
+  "mappers": [
+    "basic",
+    "sabre",
+    "tket",
+    "ai"
+  ],
+  "metrics": [
+    "native_2q_count",
+    "depth",
+    "neg_log_error_proxy",
+    "pipeline_s"
+  ],
+  "input": "log1p32 + user weights4",
+  "target": "log1p(min over returned mapper j in subset: original normalized score_j + w_time * mean(sum(other executed runtime)/original repeat time range))",
+  "normalization": "unchanged core.Context.normalized; original failure penalty and floor",
+  "filter_audit": {
+    "train": {
+      "original_instances": 48081,
+      "kept_instances": 47730,
+      "excluded_instances": 351,
+      "original_circuits": 16027,
+      "kept_circuits": 15910,
+      "excluded_circuit_sha256": [
+        "03d47957a144b4b3d0553fdda1432afaa5c05b75affd866653c5a37e68fc5d7c",
+        "05772ffd95ca38ff9aed74a722418f28f32cc96f5f3fd5700b5ac71d2c77d43c",
+        "060cfbb49592d17e81fbc86c0aaf8106ff497c63915fbd0d88f5141f17a4b9fd",
+        "06c1c266c2e63a3880dc60162b396301e9a995f7a0aed1aa9d4fea790561b0ee",
+        "07d5f7421d8f3767bf6bc0e05bd6c68e7ebc213daffb5bf570c2bef2b92e65e8",
+        "0e4c0b050bb69a0ca188826f9d8f2e5a0b77cb29f5014cf360ae249cc10a084f",
+        "0e82a004e5f5f5ee2fb8ddb56ad8feb11e10f5b37a02144a014c6b81a02bed8a",
+        "10289bd336c2f3b19be3a5d52fb63071e26487b578c36e51a47f115501637cbe",
+        "10925f4be73df1f50f06d28be2e50f40be6fd782fa1a6b7a294c0312d35ba095",
+        "10f456c339cea65c88180b750c08436aaa609bc04f45947406c28f6df0fe593d",
+        "1285f77dab21fbfe9b347d577eeee76629f4155979ce64e7dd5432863bd2d23f",
+        "12d36ed4067a43376b8e08c9b6c9923ef8afefa8b5ca41a25eb457a98d1c486d",
+        "14327503918af42c4acf8307d635108ac01756773b460ea0fa1e3a4b6b0e1716",
+        "16f7036fc6bf2929ec2cb530c904277e3c15576d5afd218f8ef88107faadc283",
+        "19d4b6e5050576d45388a8a5266d83bae0ddd77eb8353d5a205ff24cae4c8df6",
+        "1fcc07eb1c523ecb67ed1b1662eb12eac47df8d78641ff95eafaf269495699be",
+        "212e8fc3d0d9942c7ac98016f4833680ffa301c016cee07d2fea99333ae5f620",
+        "216e311ff2601ae2c55692591cfad0441d469ff83b57211c8449b882041dadd6",
+        "22979aa559959cfcf1a614081a0e524300495acf4ea08afaa2c86b85c3e47184",
+        "2664177cd0b70da442c70754a1e1da13872d7aab1191bb2806b68c8676d68181",
+        "27691f7a432213482c49d040b90570b9e55116443ca2e79fe11fc1a5d1d6ed0f",
+        "2cd2fb9a32771cb043c0bc264f8d5cc71327b83352962939d80d861a5436db68",
+        "304c9d4a46c5e86b65d198a432f981176fd8001b2f5737bc52369a6142db37e9",
+        "31e7c684a6f04c506ca1c75b31e7909e159da7ae0df31573c2f99aa2e57e4342",
+        "38b2832f1a10e3ddeab1f482ded766e193fb29685a2e673dba4535442845d144",
+        "38cec99cd16a56405adb20bd2bcae8bc403b99641ae13df5ce2377c6ffb39ef2",
+        "39b4c1d0ea90731008fca21490ee0c44c945d4b8b7267c0a1b1ef9d3f9b5880b",
+        "3b07f40b82433fa42881e6d7f184cd54bf3ac5a2ab3c871c9b2f2459289faa24",
+        "3f5146439009ecd37197e11462cd64d4b7a73293e2e230eb42326d0a656269fe",
+        "416e79a3ce3d5a2fd095ebb0dc81b4e05b102722d660b1021328636779b35f74",
+        "4b15d2781813c517ae897355fc533daca9effea388649e1084b72c8a47f68de8",
+        "4b8c19355244b75afddad36703ab41d4b56ff6befa14789bde7a24750a2b004b",
+        "51e8453da920333ac3313f7775de1079e151f608c702a73417dc9bb6763f0d05",
+        "56215b2a6c233e502d506140fbfead56056e588b6a56d6cd47e2fb38be887c23",
+        "574314b80d26da587b07db5f958e3cbb08f09f84bada2107f0d8427be26095cd",
+        "5966743020116f10aaa4a6738e379b829458555101b4233b207ef9a525641341",
+        "5aaeab7615f73e22bc3cc56f1b4e651441d5fcc3f429748e54c81c3a1419aeb1",
+        "5b4508a76d9e18dee5be297082a47edc75afd1896d4e15ef87926a2b6afcb5de",
+        "5b4fe236b02b6edb9e1c6504a537956cbaa1b56401fd64368e6857bca9d3c132",
+        "5bfcb352567fc45adf30aefe09e7a1d1bf67748ae608130b2a42263bc7c4edc1",
+        "5d2f9e37231958cc44a6a63c1e0d5b14c411215223e695b0ac26d70cfdfcb64e",
+        "5de91a92743381663aede08a37f1f26cb5efb394af8a964d62c251a69918cd78",
+        "60eaa3a51c68401494a91bd612db1ed0c3830c2bc4420b26acc0edfa6822e0db",
+        "63280e97eca2059c14b8bec41902fa5146b181ac31343818671b9124c3402279",
+        "642286a25721b18a9c757e2e5eb6ca618fde168e70908728f481e61a44461659",
+        "648598cb23f7fd807de57ef9f5f5c1cca8aafb1188b374de1d6fa94036eb38c4",
+        "6b652590d12434f26beff53b2dd2078b9e1ce43dcb57011aad4e2ea5c0470057",
+        "6d4823ba82917352b28dc42dde17313200a66b5405444202490bd6cc50bb139f",
+        "6df75b0446e85022da6b0ba8468b9c8d355cd15cef60d7be091052e863b54170",
+        "6e22f57c62d667314475f70b28d4ca6b6cb183405383eea20ac32235cd8d1311",
+        "6fc6e0203a9a85d63f6a55a05ceda541b48008e50d3c1843bc22f5ac3ac2c01c",
+        "6fd8ee0fa4d305f0597e2c6945d9b27f0e2d4dbf841e1afa73c5e14ef9919161",
+        "73015f4cd829dcaaa3572deacb12be0c24675b7347dc298ca8b0df2c079b522d",
+        "791d096b7b20ff5474239091d879b16ec7e09cc3b088acea990520cc9aa4c226",
+        "7b5a6e1fe9776f361ba76052ad20277dfc0c843e042177f06f57dcefd93795cb",
+        "80c844c035fc65c279a687f55a8b8ab2ede64e211f43106196ff647aa06a2217",
+        "81fec6e8503a59dd9c255b81a1f992a8bde53537fe8a947da466b933536ebb3f",
+        "834262c1600643fe1c0458cebe3bff8511e065edbd7fa9bf21844bdabd64719d",
+        "84abf5e5112f761b3ded33fc3b8e76e95347cff2b770ea2c051dcbd9e3ebd67f",
+        "8744aba8440e2ca1f3c69be99070448c5de2102a76ccf833eea10e96ecf9e182",
+        "8945f019326ff04deb6be2f9dbc0b8323b96de5bb780146cf9c21e32e26a0042",
+        "8e86b7c4bea7e8031b3b06304ed730caf8e6e1ff500b9a0aaffccfac0e9e52dc",
+        "8eee329defbe220a57dc7035ed43e48a68bc7caf184b3a1ec26b8692b0705217",
+        "91c19fae6675f95537f60f6f178706f7eec32e87f039178e375e0e1281ee983c",
+        "940c27fef8a6b686bd2d74b8f29372d0254fef2837bbb1c71505bf9d206ae93d",
+        "96fc29b5ddfc1a1aa532ca81220d7aece763dc40404ef43119ded90e409d023c",
+        "973d20c9fdd972f252828c77278ef1fd6af009b70cf7ea810d5eafd7286ac309",
+        "99dd95ea3940a8e9dd525ed920be367a7baae0a1efab8b4e2fef30c92793576e",
+        "9a01cd1b0d8ab8de8617ed66d05057cd663e6fc98f73c65b7a9f14bb905b018e",
+        "9fb8c9bf7bbbb256a5361f293480cc3f9fc3c402ac50ba32a9a053da6d572ca1",
+        "9fdcd225c04c5262a0eded993f585b84cca1fc3dd43c70db35c6679d3e2f4b06",
+        "a25a8deb2119a8f259b80b2226b77e3dc8f376c43b4346b5f45c9c595ebecb2c",
+        "a5f52da91293bfac874deed6cd6787b588cd44ebe515221a50ce31f25cc8086c",
+        "a925c66ef4c0930d79cd7270e9ea10df548428aeaf7bff3e4f37e6e257bcc69c",
+        "aa7558d2552650cb4ef4686ced00d4f46d781e92af1684d65dfeecf77f864caa",
+        "ab191d7d3081de74be3592453f6479fa07de4553240554e6bc20e5e30cbde9f0",
+        "ad069c1c1345208931b5caf8a369178dac8a80e5068e612317181a81b3485327",
+        "ad50d596ff41fd0e291c8d188907dbd66ce5f5e7812c57ce38898871ad877c8e",
+        "aed1a8cf365d78a2a3a92b5dc6693854d212dc9cbecce9c70e385175e9b902af",
+        "aeeec7cdbc84eea453a82a964810ed7894bc6d87e21fd0f034234aa90211c488",
+        "b2e9c5c40a3eff714c2b16704f661c4fd9ef3b9e24a58ae06a7d0445b73c7019",
+        "b2f7c0d26c1fb79e2fd93da8614ad211cc253fd12b0c5fcc5955dbd596b07703",
+        "b58d3acbc2fc8b110815dc7798b59396e2f98bf8254179ad36bc40c551828ca4",
+        "b5fbc526951cb1d36a5663adb5e0f8a633cbf525cbbdec0bc89481ee258c2dcd",
+        "bc55c176b3bcae3ff6fa19cafce4576d7576213ca0911c9e580d9e581a6193e3",
+        "be8434801656fcef8695adab73da079fd526cbe7c6b657e66c4328daa64727f8",
+        "bf55390af324549c54f16c6bd06cb7a1aba362ce37ec238422fa6763611b5609",
+        "c3f78d1a775d87a5c760b6363cb2537a0e1280cc08d245d348c7171d652de575",
+        "c4017545bbbb7ab628c2cd50f602eee769ed356e8b03c7a349db2a0bb9d82300",
+        "c4d83267aa7171b6b01185aa994b324e7674937907f186d1da181d24876f567c",
+        "c54371eaab6d8643f0ea5cdad48c6ad91998bd9b16710dc6070c0836586ac504",
+        "c5e9c660097d54f241a52c3f61886adaf39daf36045505e87c3aeb6247b5007d",
+        "c61844a9f33e9b0073030cafee15f3068111101afe6cc51835864507484c47cd",
+        "c6e2dd0f66ccb27404d2eab40985501493f031a6ea48db74b060b9d2da020390",
+        "cadbf7dcb658cfe865cd3787c0c439a056494eb916787e9325a31851771de987",
+        "caf67e13df1db2326a24d65da967066c7331257cdb5164bf9cab5332d43ea977",
+        "cc606b09f5a7fd4bc03d6343c5c19424fb24332aa840755cd38e0359bf670672",
+        "cdb51dc8f2d1b654ed7b6a25757ff092b5a5424764159d4f1bc335cb204795f3",
+        "cffc30b9010b63564b750ca95f79e7869731916f82f67940a04f02b542965e53",
+        "d218a24b3d638483c975a898ebe94fb232ff8257044aec169b76a618ec655e13",
+        "d5ba03fd32147cbce1c2e6edf1141e48060c31663a53658093c6cb6f3dcd5732",
+        "d5bd509d10ad37a2521de7cfd84f7bde54d4c7d959265a1882d4e3da01350da3",
+        "d663045ca5e4b7e89d1ac3f079e7e58c8bf9f53f35a0576db5d536178ecc7d1b",
+        "d673d797f43ea7c5a4963512bff8d4844a6904c3d480baeb552f2773df71fcde",
+        "d96df1d459caca23e41e6ac0743d41fcd7a061066e073cd159dbc5a44fe2b36c",
+        "e12a16e03aac174eda291a6621d27ea8c635033ec9fd919af2b1c85bb5638777",
+        "e347ac500245ddf62ea8b7fc79b5fce7efcbdf43cf34f332f8abb2c643602521",
+        "e442258b2031d08531f420bbfedc73a7bc21676699d1c1d4f1a091757ee52767",
+        "ec264ff6764e06f9a79bf3c3e9fa9a08cb5d212faf809e81e77f8c95a4e3169d",
+        "f4bf9d7c2790de82129081bf635007cdcd962194759132c6fc095a011b0c0d69",
+        "f5fdac535775668540a6ccd79d7be401c028398c46b25de8d2111bcea83574ea",
+        "f602720a56c9561c7a4f7ce8222e4485b863bd9078db69ab48b7dd83d89a2538",
+        "f845d63b54b22b9a89ea025cb89594775057804e321ae379f2928ae909976556",
+        "f8587a1de42f4f11c2647153c70da51ac387bfa1f60aa41ecafe56f36d8a5845",
+        "f9172be0f7f2045d6e6fb92c88c05368e3823e7a948a2673a5289a69e0c279a7",
+        "fc482cd7684adfc759073ed8ac933ab7ad67e097bb19e1c3b64c7f9366d3a49a",
+        "fce0ca5acbcdb02f4d87207638b06da5b46b6202113b0992e7a45a160717e8b0"
+      ],
+      "failures": [
+        {
+          "circuit_id": "ind_03194",
+          "sha256": "416e79a3ce3d5a2fd095ebb0dc81b4e05b102722d660b1021328636779b35f74",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "ind_03974",
+          "sha256": "ad50d596ff41fd0e291c8d188907dbd66ce5f5e7812c57ce38898871ad877c8e",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "ind_04736",
+          "sha256": "f9172be0f7f2045d6e6fb92c88c05368e3823e7a948a2673a5289a69e0c279a7",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "ind_06500",
+          "sha256": "9fb8c9bf7bbbb256a5361f293480cc3f9fc3c402ac50ba32a9a053da6d572ca1",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "ind_07100",
+          "sha256": "d218a24b3d638483c975a898ebe94fb232ff8257044aec169b76a618ec655e13",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "ind_07529",
+          "sha256": "81fec6e8503a59dd9c255b81a1f992a8bde53537fe8a947da466b933536ebb3f",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "ind_07889",
+          "sha256": "6e22f57c62d667314475f70b28d4ca6b6cb183405383eea20ac32235cd8d1311",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "ind_08288",
+          "sha256": "06c1c266c2e63a3880dc60162b396301e9a995f7a0aed1aa9d4fea790561b0ee",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "ind_08648",
+          "sha256": "216e311ff2601ae2c55692591cfad0441d469ff83b57211c8449b882041dadd6",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "ind_08840",
+          "sha256": "8e86b7c4bea7e8031b3b06304ed730caf8e6e1ff500b9a0aaffccfac0e9e52dc",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_00082",
+          "sha256": "4b8c19355244b75afddad36703ab41d4b56ff6befa14789bde7a24750a2b004b",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_00082",
+          "sha256": "4b8c19355244b75afddad36703ab41d4b56ff6befa14789bde7a24750a2b004b",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_00082",
+          "sha256": "4b8c19355244b75afddad36703ab41d4b56ff6befa14789bde7a24750a2b004b",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_00150",
+          "sha256": "60eaa3a51c68401494a91bd612db1ed0c3830c2bc4420b26acc0edfa6822e0db",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_00150",
+          "sha256": "60eaa3a51c68401494a91bd612db1ed0c3830c2bc4420b26acc0edfa6822e0db",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_00150",
+          "sha256": "60eaa3a51c68401494a91bd612db1ed0c3830c2bc4420b26acc0edfa6822e0db",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_00348",
+          "sha256": "642286a25721b18a9c757e2e5eb6ca618fde168e70908728f481e61a44461659",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_00348",
+          "sha256": "642286a25721b18a9c757e2e5eb6ca618fde168e70908728f481e61a44461659",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_00348",
+          "sha256": "642286a25721b18a9c757e2e5eb6ca618fde168e70908728f481e61a44461659",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_00561",
+          "sha256": "ec264ff6764e06f9a79bf3c3e9fa9a08cb5d212faf809e81e77f8c95a4e3169d",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_00573",
+          "sha256": "38cec99cd16a56405adb20bd2bcae8bc403b99641ae13df5ce2377c6ffb39ef2",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_00573",
+          "sha256": "38cec99cd16a56405adb20bd2bcae8bc403b99641ae13df5ce2377c6ffb39ef2",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_00573",
+          "sha256": "38cec99cd16a56405adb20bd2bcae8bc403b99641ae13df5ce2377c6ffb39ef2",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_01145",
+          "sha256": "a25a8deb2119a8f259b80b2226b77e3dc8f376c43b4346b5f45c9c595ebecb2c",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_01162",
+          "sha256": "574314b80d26da587b07db5f958e3cbb08f09f84bada2107f0d8427be26095cd",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_01162",
+          "sha256": "574314b80d26da587b07db5f958e3cbb08f09f84bada2107f0d8427be26095cd",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_01162",
+          "sha256": "574314b80d26da587b07db5f958e3cbb08f09f84bada2107f0d8427be26095cd",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_01378",
+          "sha256": "38b2832f1a10e3ddeab1f482ded766e193fb29685a2e673dba4535442845d144",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_01378",
+          "sha256": "38b2832f1a10e3ddeab1f482ded766e193fb29685a2e673dba4535442845d144",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_01378",
+          "sha256": "38b2832f1a10e3ddeab1f482ded766e193fb29685a2e673dba4535442845d144",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_01570",
+          "sha256": "fce0ca5acbcdb02f4d87207638b06da5b46b6202113b0992e7a45a160717e8b0",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_01570",
+          "sha256": "fce0ca5acbcdb02f4d87207638b06da5b46b6202113b0992e7a45a160717e8b0",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_01570",
+          "sha256": "fce0ca5acbcdb02f4d87207638b06da5b46b6202113b0992e7a45a160717e8b0",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_01822",
+          "sha256": "b2f7c0d26c1fb79e2fd93da8614ad211cc253fd12b0c5fcc5955dbd596b07703",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_01822",
+          "sha256": "b2f7c0d26c1fb79e2fd93da8614ad211cc253fd12b0c5fcc5955dbd596b07703",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_01822",
+          "sha256": "b2f7c0d26c1fb79e2fd93da8614ad211cc253fd12b0c5fcc5955dbd596b07703",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_01846",
+          "sha256": "cc606b09f5a7fd4bc03d6343c5c19424fb24332aa840755cd38e0359bf670672",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_01846",
+          "sha256": "cc606b09f5a7fd4bc03d6343c5c19424fb24332aa840755cd38e0359bf670672",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_01846",
+          "sha256": "cc606b09f5a7fd4bc03d6343c5c19424fb24332aa840755cd38e0359bf670672",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_01846",
+          "sha256": "cc606b09f5a7fd4bc03d6343c5c19424fb24332aa840755cd38e0359bf670672",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_01846",
+          "sha256": "cc606b09f5a7fd4bc03d6343c5c19424fb24332aa840755cd38e0359bf670672",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_01846",
+          "sha256": "cc606b09f5a7fd4bc03d6343c5c19424fb24332aa840755cd38e0359bf670672",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_01954",
+          "sha256": "3f5146439009ecd37197e11462cd64d4b7a73293e2e230eb42326d0a656269fe",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_01954",
+          "sha256": "3f5146439009ecd37197e11462cd64d4b7a73293e2e230eb42326d0a656269fe",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_01954",
+          "sha256": "3f5146439009ecd37197e11462cd64d4b7a73293e2e230eb42326d0a656269fe",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02091",
+          "sha256": "5d2f9e37231958cc44a6a63c1e0d5b14c411215223e695b0ac26d70cfdfcb64e",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02091",
+          "sha256": "5d2f9e37231958cc44a6a63c1e0d5b14c411215223e695b0ac26d70cfdfcb64e",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02091",
+          "sha256": "5d2f9e37231958cc44a6a63c1e0d5b14c411215223e695b0ac26d70cfdfcb64e",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02091",
+          "sha256": "5d2f9e37231958cc44a6a63c1e0d5b14c411215223e695b0ac26d70cfdfcb64e",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02109",
+          "sha256": "22979aa559959cfcf1a614081a0e524300495acf4ea08afaa2c86b85c3e47184",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02109",
+          "sha256": "22979aa559959cfcf1a614081a0e524300495acf4ea08afaa2c86b85c3e47184",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02109",
+          "sha256": "22979aa559959cfcf1a614081a0e524300495acf4ea08afaa2c86b85c3e47184",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02109",
+          "sha256": "22979aa559959cfcf1a614081a0e524300495acf4ea08afaa2c86b85c3e47184",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02109",
+          "sha256": "22979aa559959cfcf1a614081a0e524300495acf4ea08afaa2c86b85c3e47184",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "ai",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02109",
+          "sha256": "22979aa559959cfcf1a614081a0e524300495acf4ea08afaa2c86b85c3e47184",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02109",
+          "sha256": "22979aa559959cfcf1a614081a0e524300495acf4ea08afaa2c86b85c3e47184",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02260",
+          "sha256": "0e82a004e5f5f5ee2fb8ddb56ad8feb11e10f5b37a02144a014c6b81a02bed8a",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02261",
+          "sha256": "791d096b7b20ff5474239091d879b16ec7e09cc3b088acea990520cc9aa4c226",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02272",
+          "sha256": "6d4823ba82917352b28dc42dde17313200a66b5405444202490bd6cc50bb139f",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02285",
+          "sha256": "f5fdac535775668540a6ccd79d7be401c028398c46b25de8d2111bcea83574ea",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02285",
+          "sha256": "f5fdac535775668540a6ccd79d7be401c028398c46b25de8d2111bcea83574ea",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02285",
+          "sha256": "f5fdac535775668540a6ccd79d7be401c028398c46b25de8d2111bcea83574ea",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02285",
+          "sha256": "f5fdac535775668540a6ccd79d7be401c028398c46b25de8d2111bcea83574ea",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02285",
+          "sha256": "f5fdac535775668540a6ccd79d7be401c028398c46b25de8d2111bcea83574ea",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02434",
+          "sha256": "e442258b2031d08531f420bbfedc73a7bc21676699d1c1d4f1a091757ee52767",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02439",
+          "sha256": "84abf5e5112f761b3ded33fc3b8e76e95347cff2b770ea2c051dcbd9e3ebd67f",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02439",
+          "sha256": "84abf5e5112f761b3ded33fc3b8e76e95347cff2b770ea2c051dcbd9e3ebd67f",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02498",
+          "sha256": "4b15d2781813c517ae897355fc533daca9effea388649e1084b72c8a47f68de8",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02498",
+          "sha256": "4b15d2781813c517ae897355fc533daca9effea388649e1084b72c8a47f68de8",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02498",
+          "sha256": "4b15d2781813c517ae897355fc533daca9effea388649e1084b72c8a47f68de8",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02505",
+          "sha256": "80c844c035fc65c279a687f55a8b8ab2ede64e211f43106196ff647aa06a2217",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02505",
+          "sha256": "80c844c035fc65c279a687f55a8b8ab2ede64e211f43106196ff647aa06a2217",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02505",
+          "sha256": "80c844c035fc65c279a687f55a8b8ab2ede64e211f43106196ff647aa06a2217",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02509",
+          "sha256": "9fdcd225c04c5262a0eded993f585b84cca1fc3dd43c70db35c6679d3e2f4b06",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02513",
+          "sha256": "aed1a8cf365d78a2a3a92b5dc6693854d212dc9cbecce9c70e385175e9b902af",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02540",
+          "sha256": "16f7036fc6bf2929ec2cb530c904277e3c15576d5afd218f8ef88107faadc283",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02549",
+          "sha256": "ad069c1c1345208931b5caf8a369178dac8a80e5068e612317181a81b3485327",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02549",
+          "sha256": "ad069c1c1345208931b5caf8a369178dac8a80e5068e612317181a81b3485327",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02549",
+          "sha256": "ad069c1c1345208931b5caf8a369178dac8a80e5068e612317181a81b3485327",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02620",
+          "sha256": "9a01cd1b0d8ab8de8617ed66d05057cd663e6fc98f73c65b7a9f14bb905b018e",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02620",
+          "sha256": "9a01cd1b0d8ab8de8617ed66d05057cd663e6fc98f73c65b7a9f14bb905b018e",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02620",
+          "sha256": "9a01cd1b0d8ab8de8617ed66d05057cd663e6fc98f73c65b7a9f14bb905b018e",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02620",
+          "sha256": "9a01cd1b0d8ab8de8617ed66d05057cd663e6fc98f73c65b7a9f14bb905b018e",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02620",
+          "sha256": "9a01cd1b0d8ab8de8617ed66d05057cd663e6fc98f73c65b7a9f14bb905b018e",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02620",
+          "sha256": "9a01cd1b0d8ab8de8617ed66d05057cd663e6fc98f73c65b7a9f14bb905b018e",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02757",
+          "sha256": "c6e2dd0f66ccb27404d2eab40985501493f031a6ea48db74b060b9d2da020390",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02757",
+          "sha256": "c6e2dd0f66ccb27404d2eab40985501493f031a6ea48db74b060b9d2da020390",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02757",
+          "sha256": "c6e2dd0f66ccb27404d2eab40985501493f031a6ea48db74b060b9d2da020390",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02757",
+          "sha256": "c6e2dd0f66ccb27404d2eab40985501493f031a6ea48db74b060b9d2da020390",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_02937",
+          "sha256": "8eee329defbe220a57dc7035ed43e48a68bc7caf184b3a1ec26b8692b0705217",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_02954",
+          "sha256": "e12a16e03aac174eda291a6621d27ea8c635033ec9fd919af2b1c85bb5638777",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_03030",
+          "sha256": "1fcc07eb1c523ecb67ed1b1662eb12eac47df8d78641ff95eafaf269495699be",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_03205",
+          "sha256": "31e7c684a6f04c506ca1c75b31e7909e159da7ae0df31573c2f99aa2e57e4342",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_03205",
+          "sha256": "31e7c684a6f04c506ca1c75b31e7909e159da7ae0df31573c2f99aa2e57e4342",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_03205",
+          "sha256": "31e7c684a6f04c506ca1c75b31e7909e159da7ae0df31573c2f99aa2e57e4342",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_03262",
+          "sha256": "b2e9c5c40a3eff714c2b16704f661c4fd9ef3b9e24a58ae06a7d0445b73c7019",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_03262",
+          "sha256": "b2e9c5c40a3eff714c2b16704f661c4fd9ef3b9e24a58ae06a7d0445b73c7019",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_03319",
+          "sha256": "07d5f7421d8f3767bf6bc0e05bd6c68e7ebc213daffb5bf570c2bef2b92e65e8",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_03319",
+          "sha256": "07d5f7421d8f3767bf6bc0e05bd6c68e7ebc213daffb5bf570c2bef2b92e65e8",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_03319",
+          "sha256": "07d5f7421d8f3767bf6bc0e05bd6c68e7ebc213daffb5bf570c2bef2b92e65e8",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_03411",
+          "sha256": "5966743020116f10aaa4a6738e379b829458555101b4233b207ef9a525641341",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_03411",
+          "sha256": "5966743020116f10aaa4a6738e379b829458555101b4233b207ef9a525641341",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_03411",
+          "sha256": "5966743020116f10aaa4a6738e379b829458555101b4233b207ef9a525641341",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_03428",
+          "sha256": "ab191d7d3081de74be3592453f6479fa07de4553240554e6bc20e5e30cbde9f0",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_03557",
+          "sha256": "6fd8ee0fa4d305f0597e2c6945d9b27f0e2d4dbf841e1afa73c5e14ef9919161",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_03569",
+          "sha256": "b5fbc526951cb1d36a5663adb5e0f8a633cbf525cbbdec0bc89481ee258c2dcd",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_03569",
+          "sha256": "b5fbc526951cb1d36a5663adb5e0f8a633cbf525cbbdec0bc89481ee258c2dcd",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_03569",
+          "sha256": "b5fbc526951cb1d36a5663adb5e0f8a633cbf525cbbdec0bc89481ee258c2dcd",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_03675",
+          "sha256": "7b5a6e1fe9776f361ba76052ad20277dfc0c843e042177f06f57dcefd93795cb",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_03822",
+          "sha256": "5bfcb352567fc45adf30aefe09e7a1d1bf67748ae608130b2a42263bc7c4edc1",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_03822",
+          "sha256": "5bfcb352567fc45adf30aefe09e7a1d1bf67748ae608130b2a42263bc7c4edc1",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_03822",
+          "sha256": "5bfcb352567fc45adf30aefe09e7a1d1bf67748ae608130b2a42263bc7c4edc1",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_03932",
+          "sha256": "03d47957a144b4b3d0553fdda1432afaa5c05b75affd866653c5a37e68fc5d7c",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04076",
+          "sha256": "56215b2a6c233e502d506140fbfead56056e588b6a56d6cd47e2fb38be887c23",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04076",
+          "sha256": "56215b2a6c233e502d506140fbfead56056e588b6a56d6cd47e2fb38be887c23",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04076",
+          "sha256": "56215b2a6c233e502d506140fbfead56056e588b6a56d6cd47e2fb38be887c23",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04076",
+          "sha256": "56215b2a6c233e502d506140fbfead56056e588b6a56d6cd47e2fb38be887c23",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04076",
+          "sha256": "56215b2a6c233e502d506140fbfead56056e588b6a56d6cd47e2fb38be887c23",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04076",
+          "sha256": "56215b2a6c233e502d506140fbfead56056e588b6a56d6cd47e2fb38be887c23",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04093",
+          "sha256": "f602720a56c9561c7a4f7ce8222e4485b863bd9078db69ab48b7dd83d89a2538",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04093",
+          "sha256": "f602720a56c9561c7a4f7ce8222e4485b863bd9078db69ab48b7dd83d89a2538",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04093",
+          "sha256": "f602720a56c9561c7a4f7ce8222e4485b863bd9078db69ab48b7dd83d89a2538",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04093",
+          "sha256": "f602720a56c9561c7a4f7ce8222e4485b863bd9078db69ab48b7dd83d89a2538",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04093",
+          "sha256": "f602720a56c9561c7a4f7ce8222e4485b863bd9078db69ab48b7dd83d89a2538",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04093",
+          "sha256": "f602720a56c9561c7a4f7ce8222e4485b863bd9078db69ab48b7dd83d89a2538",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04306",
+          "sha256": "d663045ca5e4b7e89d1ac3f079e7e58c8bf9f53f35a0576db5d536178ecc7d1b",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04306",
+          "sha256": "d663045ca5e4b7e89d1ac3f079e7e58c8bf9f53f35a0576db5d536178ecc7d1b",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04306",
+          "sha256": "d663045ca5e4b7e89d1ac3f079e7e58c8bf9f53f35a0576db5d536178ecc7d1b",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04306",
+          "sha256": "d663045ca5e4b7e89d1ac3f079e7e58c8bf9f53f35a0576db5d536178ecc7d1b",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04306",
+          "sha256": "d663045ca5e4b7e89d1ac3f079e7e58c8bf9f53f35a0576db5d536178ecc7d1b",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04306",
+          "sha256": "d663045ca5e4b7e89d1ac3f079e7e58c8bf9f53f35a0576db5d536178ecc7d1b",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04329",
+          "sha256": "6b652590d12434f26beff53b2dd2078b9e1ce43dcb57011aad4e2ea5c0470057",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04329",
+          "sha256": "6b652590d12434f26beff53b2dd2078b9e1ce43dcb57011aad4e2ea5c0470057",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04329",
+          "sha256": "6b652590d12434f26beff53b2dd2078b9e1ce43dcb57011aad4e2ea5c0470057",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04329",
+          "sha256": "6b652590d12434f26beff53b2dd2078b9e1ce43dcb57011aad4e2ea5c0470057",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04473",
+          "sha256": "f4bf9d7c2790de82129081bf635007cdcd962194759132c6fc095a011b0c0d69",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04473",
+          "sha256": "f4bf9d7c2790de82129081bf635007cdcd962194759132c6fc095a011b0c0d69",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04473",
+          "sha256": "f4bf9d7c2790de82129081bf635007cdcd962194759132c6fc095a011b0c0d69",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04622",
+          "sha256": "a5f52da91293bfac874deed6cd6787b588cd44ebe515221a50ce31f25cc8086c",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04622",
+          "sha256": "a5f52da91293bfac874deed6cd6787b588cd44ebe515221a50ce31f25cc8086c",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04622",
+          "sha256": "a5f52da91293bfac874deed6cd6787b588cd44ebe515221a50ce31f25cc8086c",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04671",
+          "sha256": "10925f4be73df1f50f06d28be2e50f40be6fd782fa1a6b7a294c0312d35ba095",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04671",
+          "sha256": "10925f4be73df1f50f06d28be2e50f40be6fd782fa1a6b7a294c0312d35ba095",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04689",
+          "sha256": "10f456c339cea65c88180b750c08436aaa609bc04f45947406c28f6df0fe593d",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04689",
+          "sha256": "10f456c339cea65c88180b750c08436aaa609bc04f45947406c28f6df0fe593d",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04689",
+          "sha256": "10f456c339cea65c88180b750c08436aaa609bc04f45947406c28f6df0fe593d",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04708",
+          "sha256": "19d4b6e5050576d45388a8a5266d83bae0ddd77eb8353d5a205ff24cae4c8df6",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04708",
+          "sha256": "19d4b6e5050576d45388a8a5266d83bae0ddd77eb8353d5a205ff24cae4c8df6",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04708",
+          "sha256": "19d4b6e5050576d45388a8a5266d83bae0ddd77eb8353d5a205ff24cae4c8df6",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04708",
+          "sha256": "19d4b6e5050576d45388a8a5266d83bae0ddd77eb8353d5a205ff24cae4c8df6",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04708",
+          "sha256": "19d4b6e5050576d45388a8a5266d83bae0ddd77eb8353d5a205ff24cae4c8df6",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04708",
+          "sha256": "19d4b6e5050576d45388a8a5266d83bae0ddd77eb8353d5a205ff24cae4c8df6",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04800",
+          "sha256": "caf67e13df1db2326a24d65da967066c7331257cdb5164bf9cab5332d43ea977",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04884",
+          "sha256": "c4d83267aa7171b6b01185aa994b324e7674937907f186d1da181d24876f567c",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04884",
+          "sha256": "c4d83267aa7171b6b01185aa994b324e7674937907f186d1da181d24876f567c",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04884",
+          "sha256": "c4d83267aa7171b6b01185aa994b324e7674937907f186d1da181d24876f567c",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04884",
+          "sha256": "c4d83267aa7171b6b01185aa994b324e7674937907f186d1da181d24876f567c",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04884",
+          "sha256": "c4d83267aa7171b6b01185aa994b324e7674937907f186d1da181d24876f567c",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04884",
+          "sha256": "c4d83267aa7171b6b01185aa994b324e7674937907f186d1da181d24876f567c",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04924",
+          "sha256": "aa7558d2552650cb4ef4686ced00d4f46d781e92af1684d65dfeecf77f864caa",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04924",
+          "sha256": "aa7558d2552650cb4ef4686ced00d4f46d781e92af1684d65dfeecf77f864caa",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04924",
+          "sha256": "aa7558d2552650cb4ef4686ced00d4f46d781e92af1684d65dfeecf77f864caa",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04928",
+          "sha256": "5b4508a76d9e18dee5be297082a47edc75afd1896d4e15ef87926a2b6afcb5de",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04928",
+          "sha256": "5b4508a76d9e18dee5be297082a47edc75afd1896d4e15ef87926a2b6afcb5de",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04928",
+          "sha256": "5b4508a76d9e18dee5be297082a47edc75afd1896d4e15ef87926a2b6afcb5de",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_04928",
+          "sha256": "5b4508a76d9e18dee5be297082a47edc75afd1896d4e15ef87926a2b6afcb5de",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_04928",
+          "sha256": "5b4508a76d9e18dee5be297082a47edc75afd1896d4e15ef87926a2b6afcb5de",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05027",
+          "sha256": "d5bd509d10ad37a2521de7cfd84f7bde54d4c7d959265a1882d4e3da01350da3",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05027",
+          "sha256": "d5bd509d10ad37a2521de7cfd84f7bde54d4c7d959265a1882d4e3da01350da3",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05027",
+          "sha256": "d5bd509d10ad37a2521de7cfd84f7bde54d4c7d959265a1882d4e3da01350da3",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05057",
+          "sha256": "6fc6e0203a9a85d63f6a55a05ceda541b48008e50d3c1843bc22f5ac3ac2c01c",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_05098",
+          "sha256": "973d20c9fdd972f252828c77278ef1fd6af009b70cf7ea810d5eafd7286ac309",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05098",
+          "sha256": "973d20c9fdd972f252828c77278ef1fd6af009b70cf7ea810d5eafd7286ac309",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05098",
+          "sha256": "973d20c9fdd972f252828c77278ef1fd6af009b70cf7ea810d5eafd7286ac309",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_05098",
+          "sha256": "973d20c9fdd972f252828c77278ef1fd6af009b70cf7ea810d5eafd7286ac309",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05098",
+          "sha256": "973d20c9fdd972f252828c77278ef1fd6af009b70cf7ea810d5eafd7286ac309",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_05108",
+          "sha256": "aeeec7cdbc84eea453a82a964810ed7894bc6d87e21fd0f034234aa90211c488",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05108",
+          "sha256": "aeeec7cdbc84eea453a82a964810ed7894bc6d87e21fd0f034234aa90211c488",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_05108",
+          "sha256": "aeeec7cdbc84eea453a82a964810ed7894bc6d87e21fd0f034234aa90211c488",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05108",
+          "sha256": "aeeec7cdbc84eea453a82a964810ed7894bc6d87e21fd0f034234aa90211c488",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_05108",
+          "sha256": "aeeec7cdbc84eea453a82a964810ed7894bc6d87e21fd0f034234aa90211c488",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05108",
+          "sha256": "aeeec7cdbc84eea453a82a964810ed7894bc6d87e21fd0f034234aa90211c488",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_05420",
+          "sha256": "d5ba03fd32147cbce1c2e6edf1141e48060c31663a53658093c6cb6f3dcd5732",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_05602",
+          "sha256": "f8587a1de42f4f11c2647153c70da51ac387bfa1f60aa41ecafe56f36d8a5845",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05602",
+          "sha256": "f8587a1de42f4f11c2647153c70da51ac387bfa1f60aa41ecafe56f36d8a5845",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05602",
+          "sha256": "f8587a1de42f4f11c2647153c70da51ac387bfa1f60aa41ecafe56f36d8a5845",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05625",
+          "sha256": "c5e9c660097d54f241a52c3f61886adaf39daf36045505e87c3aeb6247b5007d",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05625",
+          "sha256": "c5e9c660097d54f241a52c3f61886adaf39daf36045505e87c3aeb6247b5007d",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_05625",
+          "sha256": "c5e9c660097d54f241a52c3f61886adaf39daf36045505e87c3aeb6247b5007d",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05625",
+          "sha256": "c5e9c660097d54f241a52c3f61886adaf39daf36045505e87c3aeb6247b5007d",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_05625",
+          "sha256": "c5e9c660097d54f241a52c3f61886adaf39daf36045505e87c3aeb6247b5007d",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05625",
+          "sha256": "c5e9c660097d54f241a52c3f61886adaf39daf36045505e87c3aeb6247b5007d",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_05802",
+          "sha256": "834262c1600643fe1c0458cebe3bff8511e065edbd7fa9bf21844bdabd64719d",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_05844",
+          "sha256": "10289bd336c2f3b19be3a5d52fb63071e26487b578c36e51a47f115501637cbe",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05844",
+          "sha256": "10289bd336c2f3b19be3a5d52fb63071e26487b578c36e51a47f115501637cbe",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_05844",
+          "sha256": "10289bd336c2f3b19be3a5d52fb63071e26487b578c36e51a47f115501637cbe",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06022",
+          "sha256": "212e8fc3d0d9942c7ac98016f4833680ffa301c016cee07d2fea99333ae5f620",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06022",
+          "sha256": "212e8fc3d0d9942c7ac98016f4833680ffa301c016cee07d2fea99333ae5f620",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06022",
+          "sha256": "212e8fc3d0d9942c7ac98016f4833680ffa301c016cee07d2fea99333ae5f620",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06056",
+          "sha256": "b58d3acbc2fc8b110815dc7798b59396e2f98bf8254179ad36bc40c551828ca4",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06056",
+          "sha256": "b58d3acbc2fc8b110815dc7798b59396e2f98bf8254179ad36bc40c551828ca4",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_06056",
+          "sha256": "b58d3acbc2fc8b110815dc7798b59396e2f98bf8254179ad36bc40c551828ca4",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06056",
+          "sha256": "b58d3acbc2fc8b110815dc7798b59396e2f98bf8254179ad36bc40c551828ca4",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_06056",
+          "sha256": "b58d3acbc2fc8b110815dc7798b59396e2f98bf8254179ad36bc40c551828ca4",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06056",
+          "sha256": "b58d3acbc2fc8b110815dc7798b59396e2f98bf8254179ad36bc40c551828ca4",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_06194",
+          "sha256": "bc55c176b3bcae3ff6fa19cafce4576d7576213ca0911c9e580d9e581a6193e3",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_06229",
+          "sha256": "5de91a92743381663aede08a37f1f26cb5efb394af8a964d62c251a69918cd78",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06229",
+          "sha256": "5de91a92743381663aede08a37f1f26cb5efb394af8a964d62c251a69918cd78",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06229",
+          "sha256": "5de91a92743381663aede08a37f1f26cb5efb394af8a964d62c251a69918cd78",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_06229",
+          "sha256": "5de91a92743381663aede08a37f1f26cb5efb394af8a964d62c251a69918cd78",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06304",
+          "sha256": "940c27fef8a6b686bd2d74b8f29372d0254fef2837bbb1c71505bf9d206ae93d",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06304",
+          "sha256": "940c27fef8a6b686bd2d74b8f29372d0254fef2837bbb1c71505bf9d206ae93d",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06304",
+          "sha256": "940c27fef8a6b686bd2d74b8f29372d0254fef2837bbb1c71505bf9d206ae93d",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06373",
+          "sha256": "99dd95ea3940a8e9dd525ed920be367a7baae0a1efab8b4e2fef30c92793576e",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_06373",
+          "sha256": "99dd95ea3940a8e9dd525ed920be367a7baae0a1efab8b4e2fef30c92793576e",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_06373",
+          "sha256": "99dd95ea3940a8e9dd525ed920be367a7baae0a1efab8b4e2fef30c92793576e",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_06441",
+          "sha256": "c54371eaab6d8643f0ea5cdad48c6ad91998bd9b16710dc6070c0836586ac504",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06441",
+          "sha256": "c54371eaab6d8643f0ea5cdad48c6ad91998bd9b16710dc6070c0836586ac504",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06441",
+          "sha256": "c54371eaab6d8643f0ea5cdad48c6ad91998bd9b16710dc6070c0836586ac504",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06586",
+          "sha256": "bf55390af324549c54f16c6bd06cb7a1aba362ce37ec238422fa6763611b5609",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_06715",
+          "sha256": "73015f4cd829dcaaa3572deacb12be0c24675b7347dc298ca8b0df2c079b522d",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_06723",
+          "sha256": "f845d63b54b22b9a89ea025cb89594775057804e321ae379f2928ae909976556",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06723",
+          "sha256": "f845d63b54b22b9a89ea025cb89594775057804e321ae379f2928ae909976556",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06723",
+          "sha256": "f845d63b54b22b9a89ea025cb89594775057804e321ae379f2928ae909976556",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_06745",
+          "sha256": "8945f019326ff04deb6be2f9dbc0b8323b96de5bb780146cf9c21e32e26a0042",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_06825",
+          "sha256": "63280e97eca2059c14b8bec41902fa5146b181ac31343818671b9124c3402279",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_06954",
+          "sha256": "96fc29b5ddfc1a1aa532ca81220d7aece763dc40404ef43119ded90e409d023c",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_06955",
+          "sha256": "5b4fe236b02b6edb9e1c6504a537956cbaa1b56401fd64368e6857bca9d3c132",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07033",
+          "sha256": "d673d797f43ea7c5a4963512bff8d4844a6904c3d480baeb552f2773df71fcde",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07033",
+          "sha256": "d673d797f43ea7c5a4963512bff8d4844a6904c3d480baeb552f2773df71fcde",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07033",
+          "sha256": "d673d797f43ea7c5a4963512bff8d4844a6904c3d480baeb552f2773df71fcde",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07057",
+          "sha256": "2664177cd0b70da442c70754a1e1da13872d7aab1191bb2806b68c8676d68181",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07078",
+          "sha256": "c3f78d1a775d87a5c760b6363cb2537a0e1280cc08d245d348c7171d652de575",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07109",
+          "sha256": "91c19fae6675f95537f60f6f178706f7eec32e87f039178e375e0e1281ee983c",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_07109",
+          "sha256": "91c19fae6675f95537f60f6f178706f7eec32e87f039178e375e0e1281ee983c",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07109",
+          "sha256": "91c19fae6675f95537f60f6f178706f7eec32e87f039178e375e0e1281ee983c",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_07109",
+          "sha256": "91c19fae6675f95537f60f6f178706f7eec32e87f039178e375e0e1281ee983c",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07109",
+          "sha256": "91c19fae6675f95537f60f6f178706f7eec32e87f039178e375e0e1281ee983c",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_07109",
+          "sha256": "91c19fae6675f95537f60f6f178706f7eec32e87f039178e375e0e1281ee983c",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07180",
+          "sha256": "3b07f40b82433fa42881e6d7f184cd54bf3ac5a2ab3c871c9b2f2459289faa24",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07368",
+          "sha256": "e347ac500245ddf62ea8b7fc79b5fce7efcbdf43cf34f332f8abb2c643602521",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07381",
+          "sha256": "05772ffd95ca38ff9aed74a722418f28f32cc96f5f3fd5700b5ac71d2c77d43c",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_07381",
+          "sha256": "05772ffd95ca38ff9aed74a722418f28f32cc96f5f3fd5700b5ac71d2c77d43c",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_07381",
+          "sha256": "05772ffd95ca38ff9aed74a722418f28f32cc96f5f3fd5700b5ac71d2c77d43c",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_07423",
+          "sha256": "12d36ed4067a43376b8e08c9b6c9923ef8afefa8b5ca41a25eb457a98d1c486d",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07423",
+          "sha256": "12d36ed4067a43376b8e08c9b6c9923ef8afefa8b5ca41a25eb457a98d1c486d",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07461",
+          "sha256": "cdb51dc8f2d1b654ed7b6a25757ff092b5a5424764159d4f1bc335cb204795f3",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07497",
+          "sha256": "cadbf7dcb658cfe865cd3787c0c439a056494eb916787e9325a31851771de987",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07497",
+          "sha256": "cadbf7dcb658cfe865cd3787c0c439a056494eb916787e9325a31851771de987",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07497",
+          "sha256": "cadbf7dcb658cfe865cd3787c0c439a056494eb916787e9325a31851771de987",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07645",
+          "sha256": "304c9d4a46c5e86b65d198a432f981176fd8001b2f5737bc52369a6142db37e9",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_07645",
+          "sha256": "304c9d4a46c5e86b65d198a432f981176fd8001b2f5737bc52369a6142db37e9",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07645",
+          "sha256": "304c9d4a46c5e86b65d198a432f981176fd8001b2f5737bc52369a6142db37e9",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_07645",
+          "sha256": "304c9d4a46c5e86b65d198a432f981176fd8001b2f5737bc52369a6142db37e9",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07645",
+          "sha256": "304c9d4a46c5e86b65d198a432f981176fd8001b2f5737bc52369a6142db37e9",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_07645",
+          "sha256": "304c9d4a46c5e86b65d198a432f981176fd8001b2f5737bc52369a6142db37e9",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07831",
+          "sha256": "060cfbb49592d17e81fbc86c0aaf8106ff497c63915fbd0d88f5141f17a4b9fd",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_07831",
+          "sha256": "060cfbb49592d17e81fbc86c0aaf8106ff497c63915fbd0d88f5141f17a4b9fd",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_07831",
+          "sha256": "060cfbb49592d17e81fbc86c0aaf8106ff497c63915fbd0d88f5141f17a4b9fd",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07831",
+          "sha256": "060cfbb49592d17e81fbc86c0aaf8106ff497c63915fbd0d88f5141f17a4b9fd",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_07831",
+          "sha256": "060cfbb49592d17e81fbc86c0aaf8106ff497c63915fbd0d88f5141f17a4b9fd",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07902",
+          "sha256": "5aaeab7615f73e22bc3cc56f1b4e651441d5fcc3f429748e54c81c3a1419aeb1",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_07902",
+          "sha256": "5aaeab7615f73e22bc3cc56f1b4e651441d5fcc3f429748e54c81c3a1419aeb1",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_07902",
+          "sha256": "5aaeab7615f73e22bc3cc56f1b4e651441d5fcc3f429748e54c81c3a1419aeb1",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_07902",
+          "sha256": "5aaeab7615f73e22bc3cc56f1b4e651441d5fcc3f429748e54c81c3a1419aeb1",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_08126",
+          "sha256": "2cd2fb9a32771cb043c0bc264f8d5cc71327b83352962939d80d861a5436db68",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_08325",
+          "sha256": "6df75b0446e85022da6b0ba8468b9c8d355cd15cef60d7be091052e863b54170",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_08325",
+          "sha256": "6df75b0446e85022da6b0ba8468b9c8d355cd15cef60d7be091052e863b54170",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_08325",
+          "sha256": "6df75b0446e85022da6b0ba8468b9c8d355cd15cef60d7be091052e863b54170",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_08366",
+          "sha256": "648598cb23f7fd807de57ef9f5f5c1cca8aafb1188b374de1d6fa94036eb38c4",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_08490",
+          "sha256": "14327503918af42c4acf8307d635108ac01756773b460ea0fa1e3a4b6b0e1716",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_08585",
+          "sha256": "fc482cd7684adfc759073ed8ac933ab7ad67e097bb19e1c3b64c7f9366d3a49a",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_08666",
+          "sha256": "c4017545bbbb7ab628c2cd50f602eee769ed356e8b03c7a349db2a0bb9d82300",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_08666",
+          "sha256": "c4017545bbbb7ab628c2cd50f602eee769ed356e8b03c7a349db2a0bb9d82300",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_08666",
+          "sha256": "c4017545bbbb7ab628c2cd50f602eee769ed356e8b03c7a349db2a0bb9d82300",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_08666",
+          "sha256": "c4017545bbbb7ab628c2cd50f602eee769ed356e8b03c7a349db2a0bb9d82300",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_08666",
+          "sha256": "c4017545bbbb7ab628c2cd50f602eee769ed356e8b03c7a349db2a0bb9d82300",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_08666",
+          "sha256": "c4017545bbbb7ab628c2cd50f602eee769ed356e8b03c7a349db2a0bb9d82300",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_08728",
+          "sha256": "d96df1d459caca23e41e6ac0743d41fcd7a061066e073cd159dbc5a44fe2b36c",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_08728",
+          "sha256": "d96df1d459caca23e41e6ac0743d41fcd7a061066e073cd159dbc5a44fe2b36c",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_08728",
+          "sha256": "d96df1d459caca23e41e6ac0743d41fcd7a061066e073cd159dbc5a44fe2b36c",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_08739",
+          "sha256": "cffc30b9010b63564b750ca95f79e7869731916f82f67940a04f02b542965e53",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_08739",
+          "sha256": "cffc30b9010b63564b750ca95f79e7869731916f82f67940a04f02b542965e53",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_08739",
+          "sha256": "cffc30b9010b63564b750ca95f79e7869731916f82f67940a04f02b542965e53",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_08783",
+          "sha256": "8744aba8440e2ca1f3c69be99070448c5de2102a76ccf833eea10e96ecf9e182",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_09217",
+          "sha256": "39b4c1d0ea90731008fca21490ee0c44c945d4b8b7267c0a1b1ef9d3f9b5880b",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_09217",
+          "sha256": "39b4c1d0ea90731008fca21490ee0c44c945d4b8b7267c0a1b1ef9d3f9b5880b",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_09217",
+          "sha256": "39b4c1d0ea90731008fca21490ee0c44c945d4b8b7267c0a1b1ef9d3f9b5880b",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_09276",
+          "sha256": "be8434801656fcef8695adab73da079fd526cbe7c6b657e66c4328daa64727f8",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09276",
+          "sha256": "be8434801656fcef8695adab73da079fd526cbe7c6b657e66c4328daa64727f8",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_09276",
+          "sha256": "be8434801656fcef8695adab73da079fd526cbe7c6b657e66c4328daa64727f8",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09276",
+          "sha256": "be8434801656fcef8695adab73da079fd526cbe7c6b657e66c4328daa64727f8",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_09276",
+          "sha256": "be8434801656fcef8695adab73da079fd526cbe7c6b657e66c4328daa64727f8",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09381",
+          "sha256": "0e4c0b050bb69a0ca188826f9d8f2e5a0b77cb29f5014cf360ae249cc10a084f",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09381",
+          "sha256": "0e4c0b050bb69a0ca188826f9d8f2e5a0b77cb29f5014cf360ae249cc10a084f",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_09381",
+          "sha256": "0e4c0b050bb69a0ca188826f9d8f2e5a0b77cb29f5014cf360ae249cc10a084f",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09381",
+          "sha256": "0e4c0b050bb69a0ca188826f9d8f2e5a0b77cb29f5014cf360ae249cc10a084f",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_09381",
+          "sha256": "0e4c0b050bb69a0ca188826f9d8f2e5a0b77cb29f5014cf360ae249cc10a084f",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09381",
+          "sha256": "0e4c0b050bb69a0ca188826f9d8f2e5a0b77cb29f5014cf360ae249cc10a084f",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_09395",
+          "sha256": "1285f77dab21fbfe9b347d577eeee76629f4155979ce64e7dd5432863bd2d23f",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09395",
+          "sha256": "1285f77dab21fbfe9b347d577eeee76629f4155979ce64e7dd5432863bd2d23f",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09395",
+          "sha256": "1285f77dab21fbfe9b347d577eeee76629f4155979ce64e7dd5432863bd2d23f",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09477",
+          "sha256": "a925c66ef4c0930d79cd7270e9ea10df548428aeaf7bff3e4f37e6e257bcc69c",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_09678",
+          "sha256": "c61844a9f33e9b0073030cafee15f3068111101afe6cc51835864507484c47cd",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09678",
+          "sha256": "c61844a9f33e9b0073030cafee15f3068111101afe6cc51835864507484c47cd",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_09678",
+          "sha256": "c61844a9f33e9b0073030cafee15f3068111101afe6cc51835864507484c47cd",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09678",
+          "sha256": "c61844a9f33e9b0073030cafee15f3068111101afe6cc51835864507484c47cd",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_09678",
+          "sha256": "c61844a9f33e9b0073030cafee15f3068111101afe6cc51835864507484c47cd",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09678",
+          "sha256": "c61844a9f33e9b0073030cafee15f3068111101afe6cc51835864507484c47cd",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_09681",
+          "sha256": "51e8453da920333ac3313f7775de1079e151f608c702a73417dc9bb6763f0d05",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09681",
+          "sha256": "51e8453da920333ac3313f7775de1079e151f608c702a73417dc9bb6763f0d05",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_09681",
+          "sha256": "51e8453da920333ac3313f7775de1079e151f608c702a73417dc9bb6763f0d05",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09681",
+          "sha256": "51e8453da920333ac3313f7775de1079e151f608c702a73417dc9bb6763f0d05",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_09681",
+          "sha256": "51e8453da920333ac3313f7775de1079e151f608c702a73417dc9bb6763f0d05",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09681",
+          "sha256": "51e8453da920333ac3313f7775de1079e151f608c702a73417dc9bb6763f0d05",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "tket",
+          "status": "timeout"
+        },
+        {
+          "circuit_id": "add_09956",
+          "sha256": "27691f7a432213482c49d040b90570b9e55116443ca2e79fe11fc1a5d1d6ed0f",
+          "backend": "washington",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09956",
+          "sha256": "27691f7a432213482c49d040b90570b9e55116443ca2e79fe11fc1a5d1d6ed0f",
+          "backend": "sherbrooke",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        },
+        {
+          "circuit_id": "add_09956",
+          "sha256": "27691f7a432213482c49d040b90570b9e55116443ca2e79fe11fc1a5d1d6ed0f",
+          "backend": "torino",
+          "repeat": 0,
+          "mapper": "basic",
+          "status": "error"
+        }
+      ],
+      "normalization_floor_repeats": 0
+    }
+  },
+  "training_instances": 47730,
+  "training_weights": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    [
+      0.3735822876149827,
+      0.293353606237619,
+      0.06450162259841044,
+      0.2685624835489877
+    ],
+    [
+      0.21590627691789332,
+      0.5279407952860006,
+      0.08310142832221354,
+      0.1730514994738925
+    ],
+    [
+      0.3794242566016252,
+      0.22448474899001156,
+      0.22288706265206568,
+      0.1732039317562975
+    ],
+    [
+      0.0013633784652815754,
+      0.14357899172539934,
+      0.17761390863101253,
+      0.6774437211783065
+    ],
+    [
+      0.7093388019084963,
+      0.023485664041850034,
+      0.12169952245422583,
+      0.1454760115954279
+    ],
+    [
+      0.4142440750976969,
+      0.06688732559005581,
+      0.26134701215070105,
+      0.2575215871615463
+    ],
+    [
+      0.5839151114175407,
+      0.02507661386851631,
+      0.3640920125114954,
+      0.026916262202447784
+    ],
+    [
+      0.6292435096921121,
+      0.08328488701752651,
+      0.23411719935582914,
+      0.05335440393453238
+    ],
+    [
+      0.23770561175449043,
+      0.13690978492091432,
+      0.5768104040161627,
+      0.04857419930843254
+    ],
+    [
+      0.4069494515468263,
+      0.005684764378272195,
+      0.34367368464704506,
+      0.24369209942785636
+    ],
+    [
+      0.8145544723057837,
+      0.046386254645140096,
+      0.012346203718631004,
+      0.1267130693304452
+    ]
+  ],
+  "training_s": 50.61621939577162,
+  "seed": 20261124
+}

@@ -22,3 +22,6 @@ SHA256SUMS
 
 # Machine-specific scheduler settings
 configs/*.local.json
+
+# Current complete-success subset model (small, versioned artifact)
+!models/subset_complete.joblib

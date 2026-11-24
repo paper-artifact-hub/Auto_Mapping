@@ -4,7 +4,7 @@ Reproduce a frozen 32-feature random forest (RF32) and a learned gate that alloc
 
 ## Project layout
 
-All commands use one entry point and one configuration:
+The original workflow uses one entry point and one configuration; the subset experiment and success audit have standalone commands:
 
 ```text
 work/
@@ -15,6 +15,8 @@ work/
   features.py   Four calibration-path + four sequence features
   train.py      Separate RF32 and gate training commands
   evaluate.py   Cached RF32 and gate evaluation; never trains
+  subset_complete.py  Train/evaluate the complete-success subset model
+  audit_success.py    Regenerate mapper success statistics
 configs/
   project.json  Experiment parameters and relative paths
   circuits.json, qasm.json, excluded.csv, backends/  Data and calibration provenance
@@ -22,6 +24,7 @@ configs/
 models/
   sequence22.joblib  Released RF32 (filename retained for provenance)
   align.joblib       Released original-objective 25% gate
+  subset_complete.joblib  Current subset cost model (included in Git)
 results/
   rf32_*        RF32 and fixed-mapper test results
   gate25*       Gate results and same-budget reference policies
@@ -31,10 +34,9 @@ results/
 cache/data.db   Cached mapper outcomes and all 32 features
 dataset/       Synthetic circuits and the selected QASMBench circuits
 tests/verify.py  Released-artifact and result regression checks
-backups/        Local historical files; not part of the reproduction release
 ```
 
-Only `configs/project.json` controls the active experiment. Historical comparisons and obsolete entry points are archived, not silently relabeled as current results.
+Only `configs/project.json` controls the active experiment. The subset experiment records its parameters separately in models/subset_complete.json.
 
 ## Download reproduction artifacts
 
@@ -166,6 +168,38 @@ sbatch --cpus-per-task=8 --mem=12G --time=00:30:00 --output=results/reproduce-%j
 Use `tail -f results/reproduce-JOBID.log` to follow progress. Training needs a longer resource allocation than cached evaluation; wall time depends on the node and filesystem.
 
 ---
+
+## Complete-success mapper subset model
+
+The current additional model, `models/subset_complete.joblib` (about 1.95 MB, included in Git), predicts the costs of all 15 nonempty mapper subsets from the original 32 circuit/backend features and four user weights. It consists of 15 small gradient-boosted regressors. The original RF32 and fixed25 artifacts remain unchanged.
+
+Before training or evaluation, exclude a circuit SHA256 within that data group if **any mapper, backend or repeat fails**. All compared methods use the same retained population. Train/validation/test groups are filtered independently. Training retains 15,910 circuits (47,730 instances); validation 1,988 (5,964); synthetic test 1,942 (5,826); QASM and transfer each 85 (255).
+
+Normalization is unchanged: use the original per-instance, per-repeat min–max values and denominator floor. For an executed subset S returning mapper j, score = original weighted score(j) + time weight × mean over repeats of [sum of the other executed mappers' runtime / original time range]. Choose j minimizing that score. Thus all executed runtimes are charged, the time minimum is subtracted only once, and singleton scores and the oracle remain identical on the same instances. Four-mapper cache knowledge is still required for offline scoring. Earlier `gate25*` reports did **not** charge the extra execution time; do not mix those numbers with this comparison.
+
+SABRE-relative oracle gap closure (%) on the filtered population:
+
+| Dataset | Weights | RF32 | Fixed25 | Subset model |
+|---|---|---:|---:|---:|
+| Synthetic | Equal | 37.08 | 26.37 | 38.70 |
+| Synthetic | Mixed | 40.78 | 38.38 | 59.20 |
+| QASM | Equal | 21.75 | 31.78 | 42.34 |
+| QASM | Mixed | 26.21 | 31.37 | 54.41 |
+| Transfer | Equal | 27.52 | 37.24 | 42.80 |
+| Transfer | Mixed | 28.69 | 36.38 | 55.89 |
+
+Equal weights are 25% each; mixed test weights are the original 100 vectors. QASM mapping runtime increases by 58.51% (equal) and 125.86% (mixed) versus RF32. The model is not uniformly better: pure-time closure on QASM is −22.13% versus RF32's 0%. Pure-quality objectives have no time penalty, so near-100% single-objective aggregate closure is not evidence of efficiency. Results exclude failures and feature/inference/scheduling overhead; previously examined test sets remain exploratory.
+
+Reproduce using the release cache and the original models:
+
+```bash
+python work/subset_complete.py evaluate --output results/reproduced_subset --jobs 8
+python work/subset_complete.py train --model models/retrained_subset.joblib --jobs 8
+python work/subset_complete.py evaluate --model models/retrained_subset.joblib --output results/retrained_subset --jobs 8
+python work/audit_success.py
+```
+
+Training/evaluation refuse to overwrite their model/output targets. Parameters and training weights are recorded in `models/subset_complete.json`. Results, excluded-circuit audit, per-weight costs, selection shares and closure tables are in [`results/subset_complete`](results/subset_complete). Mapper success counts are in [`results/mapper_success`](results/mapper_success). Read the [experiment protocol](results/subset_complete/README.md) for details. Original model/cache downloads in release v1.0.0 remain valid; the new model is distributed directly with the code.
 
 # 中文说明
 
@@ -319,7 +353,7 @@ RF为四个mapper分别预测四项指标，用户权重在预测后应用。小
 - 迁移测试：同样87个电路，运行于Brisbane、Osaka和Quebec，共261个实例。
 - 测试权重：4组单目标、1组等权和100组混合权重；验证使用37组权重。
 
-RF32 seed22通过历史验证结果选定。测试集在开发过程中被多次查看，不是完全未见的最终留出集。Kyoto和Cusco曾被测试，之后被排除。三个保留的迁移后端拓扑此前检查为与Sherbrooke同构，因此不能据此声称任意拓扑泛化。旧RF28对比记录保存在本地备份中，不纳入当前结果表。
+RF32 seed22通过历史验证结果选定。测试集在开发过程中被多次查看，不是完全未见的最终留出集。Kyoto和Cusco曾被测试，之后被排除。三个保留的迁移后端拓扑此前检查为与Sherbrooke同构，因此不能据此声称任意拓扑泛化。旧RF28对比不纳入当前结果表。
 
 ## 其他命令
 
@@ -341,3 +375,35 @@ sbatch --cpus-per-task=8 --mem=12G --time=00:30:00 --output=results/reproduce-%j
 Local scheduler settings can be placed in `configs/slurm.local.json` (ignored by Git), using the same keys as `resources.slurm`. Without a partition setting, Slurm uses its default partition.
 
 本地调度参数可写入 `configs/slurm.local.json`（Git忽略此文件），字段与 `resources.slurm` 相同。未指定分区时使用Slurm默认分区。
+
+## 新增：全部mapper成功电路上的组合模型
+
+当前新增模型为 `models/subset_complete.joblib`，约1.95 MB，直接包含在代码仓库中。输入为原32项电路／后端特征及4个用户权重，15个小型梯度提升回归器分别预测15种非空mapper组合的成本，选择预测成本最低的组合。原RF32和固定25%模型保持不变。
+
+**筛选规则：** 在同一数据组内，只要某电路任一后端、任一次重复的任一mapper失败，就按电路SHA256排除该电路的全部实例。训练、验证、各测试组分别筛选；所有方法使用相同保留样本。训练保留15,910个电路／47,730个实例；验证1,988／5,964；合成测试1,942／5,826；QASM和迁移测试各85／255。完整排除清单见 `filter_audit.json`。
+
+**评分规则：** 原逐电路、逐次重复min–max归一化及分母下限不变。返回mapper j时，得分为其原加权得分，再加上“时间权重 × 其他已执行mapper耗时／原时间极差”的重复均值。选择得分最低的返回结果。全部实际执行耗时计入目标，最短时间只减一次；同一实例的单mapper得分和oracle不变。原 `gate25*` 报告未累计额外耗时，不能与新表直接混用。离线归一化依然依赖四个mapper的缓存结果。
+
+相对SABRE的oracle gap closure（%，越高越好）：
+
+| 数据集 | 权重 | RF32 | 固定25% | 新组合模型 |
+|---|---|---:|---:|---:|
+| 合成测试 | 等权重 | 37.08 | 26.37 | 38.70 |
+| 合成测试 | 混合权重 | 40.78 | 38.38 | 59.20 |
+| QASM | 等权重 | 21.75 | 31.78 | 42.34 |
+| QASM | 混合权重 | 26.21 | 31.37 | 54.41 |
+| 迁移测试 | 等权重 | 27.52 | 37.24 | 42.80 |
+| 迁移测试 | 混合权重 | 28.69 | 36.38 | 55.89 |
+
+等权重为四项各25%；混合测试采用原100组权重。新模型在QASM等权重、混合权重下耗时分别比RF32增加58.51%、125.86%。并非所有目标都有改善：QASM纯时间目标closure为−22.13%，RF32为0%；纯质量目标不惩罚耗时，不能把单目标汇总接近100%解释为高效率。上述结果只适用于四个mapper均成功的电路，不包含特征提取、模型推理和调度开销；测试集被多次查看，结果仍属于探索性评估。
+
+复现命令：
+
+```bash
+python work/subset_complete.py evaluate --output results/reproduced_subset --jobs 8
+python work/subset_complete.py train --model models/retrained_subset.joblib --jobs 8
+python work/subset_complete.py evaluate --model models/retrained_subset.joblib --output results/retrained_subset --jobs 8
+python work/audit_success.py
+```
+
+需要先下载原release中的缓存和RF32、固定25%模型。训练和评估拒绝覆盖已有输出。模型训练配置保存在 `models/subset_complete.json`；结果、筛选清单、逐权重得分和closure位于 `results/subset_complete/`；mapper成功率位于 `results/mapper_success/`。新模型直接从当前代码仓库获取，原v1.0.0附件保持不变。
