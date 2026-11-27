@@ -407,3 +407,11 @@ python work/audit_success.py
 ```
 
 需要先下载原release中的缓存和RF32、固定25%模型。训练和评估拒绝覆盖已有输出。模型训练配置保存在 `models/subset_complete.json`；结果、筛选清单、逐权重得分和closure位于 `results/subset_complete/`；mapper成功率位于 `results/mapper_success/`。新模型直接从当前代码仓库获取，原v1.0.0附件保持不变。
+
+## Paper analysis and decision timing
+
+Current paper statistics and reproducible analysis scripts are in [paper_analysis_20261126](paper_analysis_20261126/README.md). They include per-backend oracle-gap closure and decision-time ratios for small, medium and large QASMBench circuits. Current timing uses 2 CPUs and 8 GB RAM to match the mapper resource configuration; mapper runtimes are reused from the cache.
+
+### 论文统计与决策耗时
+
+当前论文统计与复现脚本见 [paper_analysis_20261126](paper_analysis_20261126/README.md)，包括分后端 oracle-gap closure，以及 QASMBench 小、中、大电路的决策耗时比例。计时使用与 mapper 相同的 2 CPU、8 GB 配置，映射耗时复用缓存。旧版 1 CPU 决策计时与已放弃的新方案不纳入发布内容。

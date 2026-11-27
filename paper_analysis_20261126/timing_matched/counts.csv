@@ -1,0 +1,7 @@
+dataset,scale,circuits,instances
+qasm,small,34,102
+qasm,medium,18,54
+qasm,large,33,99
+transfer,small,34,102
+transfer,medium,18,54
+transfer,large,33,99
