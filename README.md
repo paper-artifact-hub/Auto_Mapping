@@ -415,3 +415,12 @@ Current paper statistics and reproducible analysis scripts are in [paper_analysi
 ### 论文统计与决策耗时
 
 当前论文统计与复现脚本见 [paper_analysis_20261126](paper_analysis_20261126/README.md)，包括分后端 oracle-gap closure，以及 QASMBench 小、中、大电路的决策耗时比例。计时使用与 mapper 相同的 2 CPU、8 GB 配置，映射耗时复用缓存。旧版 1 CPU 决策计时与已放弃的新方案不纳入发布内容。
+
+
+## Top-k selection ablation
+
+[Ranking-based selection experiments](experiments/topk_ablation/README.md) compare SingleMapper Top-2, Top-3, and a per-instance count-matched Top-k baseline with MultiMapper, using the same cached outcomes and cumulative-runtime objective. MultiMapper has higher oracle-gap closure in all six aggregate settings. On QASMBench, compared with count-matched Top-k, its objective cost decreases by 21.09% (equal weights) and 12.91% (mixed weights). The folder includes reproducible evaluation code, per-weight results, model hashes, and a paper-ready LaTeX table.
+
+## Top-k 选择消融实验
+
+[排序选择对比实验](experiments/topk_ablation/README.md)比较 SingleMapper Top-2、Top-3、逐输入数量匹配 Top-k 与 MultiMapper，使用相同缓存和累计耗时目标。MultiMapper 在全部六组汇总设置中取得更高的 oracle-gap closure。在 QASMBench 上，相比数量匹配 Top-k，等权重和混合权重的综合成本分别降低 21.09% 和 12.91%。目录包含复现脚本、逐权重结果、模型哈希及论文 LaTeX 表格。

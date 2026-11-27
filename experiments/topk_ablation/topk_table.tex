@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Oracle-gap closure (\%) for ranking-based and learned subset selection. Matched Top-$k$ uses the same per-instance mapper count as MultiMapper.}
+\label{tab:topk_ablation}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Dataset & Weights & SingleMapper & Top-2 & Top-3 & Matched Top-$k$ & MultiMapper \\
+\midrule
+Synthetic & Equal & 37.08 & -320.76 & -1226.74 & -2.36 & 38.70 \\
+Synthetic & Mixed & 40.78 & -92.34 & -394.58 & 39.47 & 59.20 \\
+QASMBench & Equal & 21.75 & -142.33 & -600.94 & -30.79 & 42.34 \\
+QASMBench & Mixed & 26.21 & -20.71 & -159.88 & 33.70 & 54.41 \\
+Held-out backends & Equal & 27.52 & -71.65 & -464.00 & -5.92 & 42.80 \\
+Held-out backends & Mixed & 28.69 & -2.65 & -131.37 & 41.23 & 55.89 \\
+\bottomrule\end{tabular}\end{table*}
