@@ -1,0 +1,26 @@
+\subsection{Effect of Feature Groups}
+\label{subsec:feature_ablation}
+We compare four feature sets: 24 base features, base features with
+four calibration-path features, base features with four sequence
+features, and all 32 features. Each model is retrained with its
+original training population, hyperparameters, and random seed;
+only the feature columns change. Evaluation uses the same
+populations and objective weights as the main experiments.
+
+Tables~\ref{tab:features_singlemapper} and
+\ref{tab:features_multimapper} show that feature contributions
+depend on the selector and objective. For SingleMapper, the full
+representation achieves the highest closure under mixed weights
+on all three datasets. On QASMBench, closure increases from
+21.50\% with base features to 26.21\% with all features.
+Under equal weights, however, base and calibration-path features
+achieve 33.83\%, exceeding the full representation's 21.75\%.
+
+For MultiMapper, sequence features improve equal-weight closure
+on QASMBench from 32.96\% to 46.17\%, and on held-out backends
+from 40.40\% to 45.00\%. Under mixed weights, base and
+calibration-path features achieve 55.94\% and 59.31\% on these
+two populations, compared with 54.41\% and 55.89\% for the full
+representation. Thus, the additional feature groups provide
+useful information, but combining all groups does not consistently
+produce the best selection performance.

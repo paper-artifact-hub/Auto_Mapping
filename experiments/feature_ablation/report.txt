@@ -1,0 +1,18 @@
+
+SingleMapper
+Dataset | Weights | Base (24) | Base + path (28) | Base + sequence (28) | Full (32)
+synthetic | equal | 33.43 | 35.19 | 36.63 | 37.08
+synthetic | mixed | 38.37 | 38.49 | 40.60 | 40.78
+qasm | equal | 23.40 | 33.83 | 20.62 | 21.75
+qasm | mixed | 21.50 | 25.54 | 24.32 | 26.21
+transfer | equal | 24.97 | 29.72 | 28.22 | 27.52
+transfer | mixed | 22.75 | 24.36 | 27.40 | 28.69
+
+MultiMapper
+Dataset | Weights | Base (24) | Base + path (28) | Base + sequence (28) | Full (32)
+synthetic | equal | 39.23 | 38.59 | 40.14 | 38.70
+synthetic | mixed | 58.37 | 58.64 | 58.91 | 59.20
+qasm | equal | 32.96 | 37.10 | 46.17 | 42.34
+qasm | mixed | 55.19 | 55.94 | 54.49 | 54.41
+transfer | equal | 40.40 | 43.73 | 45.00 | 42.80
+transfer | mixed | 58.43 | 59.31 | 56.36 | 55.89

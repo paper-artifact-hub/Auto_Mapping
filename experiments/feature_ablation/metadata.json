@@ -1,0 +1,240 @@
+{
+  "variants": {
+    "base24": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "base_path28": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "base_sequence28": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      28,
+      29,
+      30,
+      31
+    ],
+    "full32": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  },
+  "training": [
+    {
+      "variant": "base24",
+      "seconds": 133.04570746421814,
+      "rf_train": 48081,
+      "multi_train": 47730
+    },
+    {
+      "variant": "base_path28",
+      "seconds": 156.6256856918335,
+      "rf_train": 48081,
+      "multi_train": 47730
+    },
+    {
+      "variant": "base_sequence28",
+      "seconds": 154.54482698440552,
+      "rf_train": 48081,
+      "multi_train": 47730
+    },
+    {
+      "variant": "full32",
+      "seconds": 181.01713013648987,
+      "rf_train": 48081,
+      "multi_train": 47730
+    }
+  ],
+  "full32_reproduction": [
+    {
+      "model": "SingleMapper",
+      "dataset": "synthetic",
+      "objective": "equal",
+      "cost_delta": 0.0,
+      "closure_delta": 0.0
+    },
+    {
+      "model": "SingleMapper",
+      "dataset": "synthetic",
+      "objective": "mixed",
+      "cost_delta": 0.0,
+      "closure_delta": 1.4210854715202004e-14
+    },
+    {
+      "model": "SingleMapper",
+      "dataset": "qasm",
+      "objective": "equal",
+      "cost_delta": 0.0,
+      "closure_delta": 0.0
+    },
+    {
+      "model": "SingleMapper",
+      "dataset": "qasm",
+      "objective": "mixed",
+      "cost_delta": 0.0,
+      "closure_delta": -2.842170943040401e-14
+    },
+    {
+      "model": "SingleMapper",
+      "dataset": "transfer",
+      "objective": "equal",
+      "cost_delta": 0.0,
+      "closure_delta": 0.0
+    },
+    {
+      "model": "SingleMapper",
+      "dataset": "transfer",
+      "objective": "mixed",
+      "cost_delta": -2.7755575615628914e-17,
+      "closure_delta": 1.0658141036401503e-14
+    },
+    {
+      "model": "MultiMapper",
+      "dataset": "synthetic",
+      "objective": "equal",
+      "cost_delta": 0.0,
+      "closure_delta": 0.0
+    },
+    {
+      "model": "MultiMapper",
+      "dataset": "synthetic",
+      "objective": "mixed",
+      "cost_delta": 0.0,
+      "closure_delta": 0.0
+    },
+    {
+      "model": "MultiMapper",
+      "dataset": "qasm",
+      "objective": "equal",
+      "cost_delta": 0.0,
+      "closure_delta": 0.0
+    },
+    {
+      "model": "MultiMapper",
+      "dataset": "qasm",
+      "objective": "mixed",
+      "cost_delta": -1.3877787807814457e-17,
+      "closure_delta": 0.0
+    },
+    {
+      "model": "MultiMapper",
+      "dataset": "transfer",
+      "objective": "equal",
+      "cost_delta": 0.0,
+      "closure_delta": 0.0
+    },
+    {
+      "model": "MultiMapper",
+      "dataset": "transfer",
+      "objective": "mixed",
+      "cost_delta": 0.0,
+      "closure_delta": -1.4210854715202004e-14
+    }
+  ],
+  "elapsed": 722.4465847015381,
+  "rf_hash": "e0eef00edc306ad36b2294be11037f1a6605bcf90b5be63ed5a1e6b15133c85c",
+  "multi_hash": "756a2f271c2c2656d3fa4cfd9e4826ae5e6f378ba67159980ac3a61f2d3c09b4",
+  "protocol": "Each model family retains its own original training population and hyperparameters; same seed, domain weights, targets and evaluation. Only feature columns change. Full32 retrained as control. No mapper reruns."
+}

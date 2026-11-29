@@ -416,11 +416,18 @@ Current paper statistics and reproducible analysis scripts are in [paper_analysi
 
 当前论文统计与复现脚本见 [paper_analysis_20261126](paper_analysis_20261126/README.md)，包括分后端 oracle-gap closure，以及 QASMBench 小、中、大电路的决策耗时比例。计时使用与 mapper 相同的 2 CPU、8 GB 配置，映射耗时复用缓存。旧版 1 CPU 决策计时与已放弃的新方案不纳入发布内容。
 
+## Additional reproducibility experiments
 
-## Top-k selection ablation
+- [Feature ablation](experiments/feature_ablation/README.txt): four feature variants for both selectors; full32 reproduces the main results. Additional features do not uniformly improve every setting.
+- [Feature and inference overhead](experiments/feature_overhead/README.txt): complete QASMBench and held-out-backend measurements, including fresh parsing and feature extraction. With this overhead charged, MultiMapper closure is 34.90%/50.93% on QASMBench and 36.14%/52.50% on held-out backends (equal/mixed weights).
+- [Predicted normalization ranges](experiments/range_predictor/README.txt): an auxiliary train-only range predictor for choosing among executed outputs. QASMBench closure is 33.29%/46.78%; this separate protocol does not replace the main results and is not combined with the overhead experiment.
 
-[Ranking-based selection experiments](experiments/topk_ablation/README.md) compare SingleMapper Top-2, Top-3, and a per-instance count-matched Top-k baseline with MultiMapper, using the same cached outcomes and cumulative-runtime objective. MultiMapper has higher oracle-gap closure in all six aggregate settings. On QASMBench, compared with count-matched Top-k, its objective cost decreases by 21.09% (equal weights) and 12.91% (mixed weights). The folder includes reproducible evaluation code, per-weight results, model hashes, and a paper-ready LaTeX table.
+Scripts and result files are provided in each directory. Download the existing release models and caches before reproduction. Main production models remain unchanged.
 
-## Top-k 选择消融实验
+### 补充实验
 
-[排序选择对比实验](experiments/topk_ablation/README.md)比较 SingleMapper Top-2、Top-3、逐输入数量匹配 Top-k 与 MultiMapper，使用相同缓存和累计耗时目标。MultiMapper 在全部六组汇总设置中取得更高的 oracle-gap closure。在 QASMBench 上，相比数量匹配 Top-k，等权重和混合权重的综合成本分别降低 21.09% 和 12.91%。目录包含复现脚本、逐权重结果、模型哈希及论文 LaTeX 表格。
+- **特征消融**：比较两种模型的四组特征；完整32维复现主结果，但并非所有设置下特征越多越好。
+- **特征与推理开销**：包含 QASMBench 和未见后端的解析、特征提取与推理耗时，以及加入开销后的成本和 closure。
+- **归一化范围预测**：使用训练数据预测指标范围，评估已执行结果的选择；与主结果及开销实验分别报告，不混合计算。
+
+各目录提供脚本与结果，复现需先下载已有 release 中的模型和缓存，原生产模型保持不变。

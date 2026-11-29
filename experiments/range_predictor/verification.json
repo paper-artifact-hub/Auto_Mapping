@@ -1,0 +1,8 @@
+{
+  "independent_cost_formula_max_error": 8.326672684688674e-17,
+  "per_repeat_pure_objective_output_loss_max_error": 0.0,
+  "original_sources_and_models_unchanged": true,
+  "range_model_predictions_match_saved": true,
+  "range_model_sha256": "5da253774b9561b71343bfa35d47c43dca36942fea4d61af2e5202fc1a79de13",
+  "verification_source_sha256": "7ba3b1dafb19f8dce95a5cd15d27f224a16a5df8b6636f55113ea5f25cf7dddb"
+}
