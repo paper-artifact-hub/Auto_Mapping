@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Mean objective cost.}
+\label{tab:subset_norm_original_mean_first_cost}
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Method & Synthetic & QASMBench & Held-out \\
+\midrule
+\multicolumn{4}{c}{Equal weights} \\
+SingleMapper & 0.07629 & 0.11906 & 0.13026 \\
+MultiMapper (Full) & 0.07594 & 0.11073 & 0.12251 \\
+MultiMapper (Subset) & 0.07843 & 0.11252 & 0.12463 \\
+\midrule
+\multicolumn{4}{c}{Mixed weights} \\
+SingleMapper & 0.07034 & 0.11458 & 0.12610 \\
+MultiMapper (Full) & 0.06373 & 0.09534 & 0.10469 \\
+MultiMapper (Subset) & 0.06597 & 0.09685 & 0.10700 \\
+\bottomrule
+\end{tabular*}
+\end{table}

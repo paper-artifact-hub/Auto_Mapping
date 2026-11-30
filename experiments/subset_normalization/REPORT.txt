@@ -1,0 +1,81 @@
+AutoMapping：子集内归一化离线评估
+
+未训练模型、未运行mapper，未修改原始文件。缓存包含三次重复，完整成功筛选后 Synthetic=5826、QASMBench=255、Held-out=255。
+重要协议差异：原代码先平均三次归一化指标再选择输出；用户要求逐次选择。以下两种口径分别报告，均保留原oracle和SABRE基线。逐次口径的Full不是原论文Full，不能将两种口径交叉比较。
+
+A. 原论文聚合口径（主比较）
+
+平均目标成本
+Weights | Method | Synthetic | QASMBench | Held-out
+--- | --- | --- | --- | ---
+Equal | SingleMapper | 0.07629 | 0.11906 | 0.13026
+Equal | MultiMapper (Full) | 0.07594 | 0.11073 | 0.12251
+Equal | MultiMapper (Subset) | 0.07843 | 0.11252 | 0.12463
+Mixed | SingleMapper | 0.07034 | 0.11458 | 0.12610
+Mixed | MultiMapper (Full) | 0.06373 | 0.09534 | 0.10469
+Mixed | MultiMapper (Subset) | 0.06597 | 0.09685 | 0.10700
+
+Oracle-gap closure (%)
+Weights | Method | Synthetic | QASMBench | Held-out
+--- | --- | --- | --- | ---
+Equal | SingleMapper | 37.08% | 21.75% | 27.52%
+Equal | MultiMapper (Full) | 38.70% | 42.34% | 42.80%
+Equal | MultiMapper (Subset) | 27.25% | 37.90% | 38.63%
+Mixed | SingleMapper | 40.78% | 26.21% | 28.69%
+Mixed | MultiMapper (Full) | 59.20% | 54.41% | 55.89%
+Mixed | MultiMapper (Subset) | 52.96% | 52.20% | 52.96%
+
+附加统计（正的成本降低表示优于对照）
+Group | Weights | Cost increase vs Full (%) | Closure drop (pp) | Reduction vs Single (%) | Reduction vs SABRE (%) | Agreement all (%) | Agreement multi (%)
+--- | --- | --- | --- | --- | --- | --- | ---
+synthetic | equal | 3.28 | 11.45 | -2.80 | 7.03 | 95.93 | 86.88
+synthetic | mixed | 3.52 | 6.24 | 6.22 | 22.38 | 96.05 | 91.16
+qasm | equal | 1.62 | 4.43 | 5.49 | 12.00 | 95.69 | 88.04
+qasm | mixed | 1.58 | 2.21 | 15.47 | 26.88 | 95.87 | 91.75
+transfer | equal | 1.73 | 4.17 | 4.33 | 13.58 | 96.08 | 88.37
+transfer | mixed | 2.20 | 2.93 | 15.15 | 28.03 | 96.45 | 92.89
+
+B. 每次重复独立选择（补充比较）
+
+平均目标成本
+Weights | Method | Synthetic | QASMBench | Held-out
+--- | --- | --- | --- | ---
+Equal | SingleMapper | 0.07629 | 0.11906 | 0.13026
+Equal | MultiMapper (Full) | 0.07274 | 0.10667 | 0.11882
+Equal | MultiMapper (Subset) | 0.07581 | 0.10948 | 0.12151
+Mixed | SingleMapper | 0.07034 | 0.11458 | 0.12610
+Mixed | MultiMapper (Full) | 0.05784 | 0.08895 | 0.09734
+Mixed | MultiMapper (Subset) | 0.06001 | 0.09070 | 0.09998
+
+Oracle-gap closure (%)
+Weights | Method | Synthetic | QASMBench | Held-out
+--- | --- | --- | --- | ---
+Equal | SingleMapper | 37.08% | 21.75% | 27.52%
+Equal | MultiMapper (Full) | 53.41% | 52.37% | 50.09%
+Equal | MultiMapper (Subset) | 39.30% | 45.42% | 44.78%
+Mixed | SingleMapper | 40.78% | 26.21% | 28.69%
+Mixed | MultiMapper (Full) | 75.60% | 63.78% | 65.22%
+Mixed | MultiMapper (Subset) | 69.55% | 61.22% | 61.88%
+
+附加统计（正的成本降低表示优于对照）
+Group | Weights | Cost increase vs Full (%) | Closure drop (pp) | Reduction vs Single (%) | Reduction vs SABRE (%) | Agreement all (%) | Agreement multi (%)
+--- | --- | --- | --- | --- | --- | --- | ---
+synthetic | equal | 4.22 | 14.11 | 0.63 | 10.14 | 97.06 | 90.54
+synthetic | mixed | 3.75 | 6.05 | 14.68 | 29.39 | 97.21 | 93.76
+qasm | equal | 2.64 | 6.95 | 8.05 | 14.38 | 97.39 | 92.75
+qasm | mixed | 1.96 | 2.56 | 20.84 | 31.52 | 97.73 | 95.47
+transfer | equal | 2.26 | 5.31 | 6.72 | 15.74 | 97.65 | 93.02
+transfer | mixed | 2.70 | 3.34 | 20.71 | 32.76 | 97.30 | 94.60
+
+正确性验证
+原论文Single/Full的最大成本复现误差：1.11e-16
+两策略使用同一冻结子集预测和累计时间数组；累计时间与原sub.costs返回结果一致。
+singleton成本相同；Subset成本不低于同口径Full（容差1e-10）；逐次口径同时验证每一重复。
+已执行 1919808 个实例/权重/重复的未选指标扰动检查。
+所有缓存、模型、原评估代码和配置运行前后SHA256一致。
+
+解释
+子集内min-max改变了质量指标的相对尺度。两个mapper各自在一个指标上较优时，归一化到0和1会抹去优势幅度；等权重时还可能产生平局，固定顺序可能选择全候选尺度下更差的结果。因此少量输出改变也能产生可见closure损失。
+原口径Subset在六组中五组优于SingleMapper，六组均优于SABRE。Synthetic等权重的成本相对SingleMapper增加2.80%。QASMBench混合权重成本相对SingleMapper降低15.47%，相对SABRE降低26.88%。
+逐次口径Subset六组均优于SingleMapper和SABRE，但Full也因逐次选择而改善，不能把它归因于子集归一化。
+完整实验数据见CSV、实例级csv.gz和audit.json。详细运行命令和协议见README.txt。

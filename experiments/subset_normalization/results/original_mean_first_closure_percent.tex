@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Oracle-gap closure.}
+\label{tab:subset_norm_original_mean_first_closure_percent}
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Method & Synthetic & QASMBench & Held-out \\
+\midrule
+\multicolumn{4}{c}{Equal weights} \\
+SingleMapper & 37.08\% & 21.75\% & 27.52\% \\
+MultiMapper (Full) & 38.70\% & 42.34\% & 42.80\% \\
+MultiMapper (Subset) & 27.25\% & 37.90\% & 38.63\% \\
+\midrule
+\multicolumn{4}{c}{Mixed weights} \\
+SingleMapper & 40.78\% & 26.21\% & 28.69\% \\
+MultiMapper (Full) & 59.20\% & 54.41\% & 55.89\% \\
+MultiMapper (Subset) & 52.96\% & 52.20\% & 52.96\% \\
+\bottomrule
+\end{tabular*}
+\end{table}

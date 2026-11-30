@@ -418,6 +418,8 @@ Current paper statistics and reproducible analysis scripts are in [paper_analysi
 
 ## Additional reproducibility experiments
 
+- [Subset-local output normalization](experiments/subset_normalization/README.txt): frozen-model, cache-only comparison of SingleMapper, MultiMapper (Full), and MultiMapper (Subset). Includes both the original mean-before-selection protocol and a separate per-repeat selection analysis. Under the original protocol, Subset closes 37.90%/52.20% of the QASMBench oracle gap and 38.63%/52.96% on held-out backends (equal/mixed weights). [Tables and CSV](experiments/subset_normalization/results/) · [Instance-level results](https://github.com/paper-artifact-hub/Auto_Mapping/releases/download/v1.0.0/subset-normalization-instance-results-20261130.zip).
+
 - [Feature ablation](experiments/feature_ablation/README.txt): four feature variants for both selectors; full32 reproduces the main results. Additional features do not uniformly improve every setting.
 - [Feature and inference overhead](experiments/feature_overhead/README.txt): complete QASMBench and held-out-backend measurements, including fresh parsing and feature extraction. With this overhead charged, MultiMapper closure is 34.90%/50.93% on QASMBench and 36.14%/52.50% on held-out backends (equal/mixed weights).
 - [Predicted normalization ranges](experiments/range_predictor/README.txt): an auxiliary train-only range predictor for choosing among executed outputs. QASMBench closure is 33.29%/46.78%; this separate protocol does not replace the main results and is not combined with the overhead experiment.
@@ -425,6 +427,8 @@ Current paper statistics and reproducible analysis scripts are in [paper_analysi
 Scripts and result files are provided in each directory. Download the existing release models and caches before reproduction. Main production models remain unchanged.
 
 ### 补充实验
+
+- **子集内归一化**：[实验说明](experiments/subset_normalization/README.txt)与[完整报告](experiments/subset_normalization/REPORT.txt)。不训练模型、不重跑 mapper；分别报告原聚合协议和逐次独立选择，保留原 oracle。原协议下，Subset 在六组中五组优于 SingleMapper、六组均优于 SABRE；Synthetic 等权重下比 SingleMapper 的成本高2.80%。逐次选择的 Full 与原主结果不同，两套口径不可混用。实例级结果通过上方 Release 链接下载。
 
 - **特征消融**：比较两种模型的四组特征；完整32维复现主结果，但并非所有设置下特征越多越好。
 - **特征与推理开销**：包含 QASMBench 和未见后端的解析、特征提取与推理耗时，以及加入开销后的成本和 closure。
